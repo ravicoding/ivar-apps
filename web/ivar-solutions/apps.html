@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps | Ivar Solutions Inc</title>
+<meta name="description" content="Apps built by Ivar Solutions: Daylog, Trade Log, Price Alerts, Market Pulse and more.">
+<meta name="theme-color" content="#fdf0e3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1916" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="https://ivarsolutions.net/img/logo/touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Style: Broadsheet (same tokens as index.html) */
+  :root {
+    --paper: #fdf0e3; --surface: #f8e4d0; --ink: #2b2723; --muted: #5a524a; --line: #d9c3ad;
+    --rule: #2b2723; --signal: #a3241c;
+    --display: "Playfair Display", "Times New Roman", Georgia, serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #1c1916; --surface: #25211d; --ink: #f1e6da; --muted: #c3b5a6; --line: #3d362f; --rule: #f1e6da; --signal: #ef7a6e; color-scheme: dark; }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.06rem/1.6 var(--serif); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+  .wrap { width: min(1140px, 100% - clamp(32px, 8vw, 96px)); margin-inline: auto; }
+
+  .site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 4px double var(--rule); }
+  .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-block: 12px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 900 1.6rem/1 var(--display); letter-spacing: -0.01em; }
+  .brand img { width: 44px; height: 44px; border-radius: 50%; padding: 3px; background: #fff; border: 1px solid var(--line); object-fit: contain; }
+  .nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; list-style: none; font: 600 0.74rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
+  .nav a { text-decoration: none; color: var(--muted); padding-block: 4px; border-bottom: 2px solid transparent; }
+  .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--signal); }
+
+  main { padding-block: clamp(36px, 6vw, 72px) clamp(48px, 8vw, 96px); }
+  .kicker { display: block; margin-bottom: 14px; font: 700 0.72rem var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--signal); }
+  h1 { margin: 0 0 12px; font: 900 clamp(2.2rem, 5vw, 3.6rem)/1.05 var(--display); letter-spacing: -0.015em; }
+  .lede { margin: 0 0 32px; max-width: 40em; font-size: 1.15rem; font-style: italic; color: var(--muted); }
+
+  .apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 2px solid var(--rule); }
+  .app { border-bottom: 1px solid var(--line); }
+  .app a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px 22px 24px 0; text-decoration: none; }
+  @media (min-width: 700px) { .app:not(:nth-child(3n+1)) a { padding-left: 22px; } .app:not(:nth-child(3n)) { border-right: 1px solid var(--line); } }
+  .app .tag { font: 700 0.66rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--signal); }
+  .app h2 { margin: 0; font: 700 1.6rem/1.15 var(--display); }
+  .app p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+  .app .go { margin-top: auto; padding-top: 8px; font: 700 0.74rem var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
+  .app .go span { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 4px; }
+  .app a:hover h2 { color: var(--signal); }
+  .app .note { font: 0.8rem var(--sans); color: var(--muted); }
+
+  .site-footer { border-top: 4px double var(--rule); padding-block: 24px; color: var(--muted); font: 600 0.74rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; text-align: center; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="https://ivarsolutions.net/img/logo/touch.png" alt="" width="52" height="52">
+      Ivar Solutions Inc
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#clients">Clients</a></li>
+        <li><a href="/#publications">Publications</a></li>
+        <li><a href="/apps.html" aria-current="page">Apps</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <span class="kicker">Built by Ivar Solutions</span>
+  <h1>Apps</h1>
+  <p class="lede">Small, focused tools we build and run on AWS.</p>
+
+  <ul class="apps">
+    <li class="app">
+      <a href="/daylog.html">
+        <span class="tag">Journal &middot; Beta</span>
+        <h2>Daylog</h2>
+        <p>A daily log of what you did, with photos. Works offline, syncs to the cloud, and turns your days into a notebook you can page through.</p>
+        <span class="note">Sign in with Google to sync</span>
+        <span class="go"><span>Open Daylog</span> &rarr;</span>
+      </a>
+    </li>
+    <li class="app">
+      <a href="https://log.ivarsolutions.net/">
+        <span class="tag">Investing</span>
+        <h2>Trade Log</h2>
+        <p>Record stock trades with buy and sell prices and dates, and see profit and loss by month with a chart and CSV download.</p>
+        <span class="note">Private: Google sign-in</span>
+        <span class="go"><span>Open Trade Log</span> &rarr;</span>
+      </a>
+    </li>
+    <li class="app">
+      <a href="/alerts/">
+        <span class="tag">Investing</span>
+        <h2>Price Alerts</h2>
+        <p>Set a low and high price for any stock. It checks every five minutes while the market is open and notifies your phone when the price leaves the range.</p>
+        <span class="note">Private: password required</span>
+        <span class="go"><span>Open Price Alerts</span> &rarr;</span>
+      </a>
+    </li>
+    <li class="app">
+      <a href="https://marketpulse.ivarsolutions.net/">
+        <span class="tag">Markets</span>
+        <h2>Market Pulse</h2>
+        <p>Stock market news and the US economic calendar in one place, updated through the day.</p>
+        <span class="go"><span>Open Market Pulse</span> &rarr;</span>
+      </a>
+    </li>
+    <li class="app">
+      <a href="/interactive/philosophers-stemma.html">
+        <span class="tag">Interactive</span>
+        <h2>The Philosophers' Stemma</h2>
+        <p>A map of 247 philosophers across eleven traditions and 2,800 years, linked by the teachers, readers and rivals who carried ideas between them.</p>
+        <span class="go"><span>Explore the map</span> &rarr;</span>
+      </a>
+    </li>
+    <li class="app">
+      <a href="/publish.html">
+        <span class="tag">Publishing</span>
+        <h2>Publications Desk</h2>
+        <p>Write and publish articles to this site's Publications section, with drafts kept in your browser until you publish.</p>
+        <span class="note">For authorized publishers</span>
+        <span class="go"><span>Open the desk</span> &rarr;</span>
+      </a>
+    </li>
+  </ul>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">&copy; 2022&ndash;2026 Ivar Solutions Inc</div>
+</footer>
+</body>
+</html>
