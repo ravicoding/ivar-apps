@@ -264,9 +264,9 @@
 
   /* site header and footer, as on the homepage */
   .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
-  .site-header .wrap { min-height: 64px; padding-block: 8px; }
-  .site-brand { font: 700 1.25rem/1 var(--sans); letter-spacing: -0.02em; }
-  .site-brand img { width: 36px; height: 36px; border-radius: 8px; padding: 2px; }
+  .site-header .wrap { min-height: 80px; padding-block: 10px; }
+  .site-brand { gap: 14px; font: 700 clamp(1.45rem, 1.1rem + 1.1vw, 1.85rem)/1 var(--sans); letter-spacing: -0.02em; }
+  .site-brand img { width: clamp(44px, 5vw, 56px); height: clamp(44px, 5vw, 56px); border-radius: 8px; padding: 3px; }
   .site-nav { gap: 2px 4px; font: 500 0.9rem var(--sans); letter-spacing: 0; text-transform: none; }
   .site-nav a { padding: 7px 11px; border: 0; border-radius: 6px; color: var(--ink); opacity: .8; transition: color .15s, background .15s; }
   .site-nav a:hover { color: var(--accent); background: var(--accent-soft); opacity: 1; }
