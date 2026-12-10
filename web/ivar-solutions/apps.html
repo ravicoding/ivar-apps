@@ -5,80 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Apps | Ivar Solutions Inc</title>
 <meta name="description" content="Apps built by Ivar Solutions: Daylog, Trade Log, Price Alerts, Market Pulse and more.">
-<meta name="theme-color" content="#fdf0e3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1c1916" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="https://ivarsolutions.net/img/logo/touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
 <style>
-  /* Style: Broadsheet (same tokens as index.html) */
+  /* Style: clean corporate, same tokens as the homepage */
   :root {
-    --paper: #fdf0e3; --surface: #f8e4d0; --ink: #2b2723; --muted: #5a524a; --line: #d9c3ad;
-    --rule: #2b2723; --signal: #a3241c;
-    --display: "Playfair Display", "Times New Roman", Georgia, serif;
-    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-    --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+    --paper: #ffffff; --paper-2: #f5f7fa; --card: #ffffff; --ink: #0f172a; --ink-2: #334155; --muted: #64748b; --rule: #e2e8f0; --rule-strong: #cbd5e1;
+    --accent: #1d5fd1; --accent-hover: #174ea9; --accent-soft: #eaf1fd;
+    --band: #0f172a; --band-ink: #f8fafc; --band-muted: #94a3b8;
+    --radius: 10px; --shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 16px rgba(15,23,42,.06);
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --paper: #1c1916; --surface: #25211d; --ink: #f1e6da; --muted: #c3b5a6; --line: #3d362f; --rule: #f1e6da; --signal: #ef7a6e; color-scheme: dark; }
+    :root {
+      --paper: #0b1220; --paper-2: #0f172a; --card: #111a2e; --ink: #f1f5f9; --ink-2: #cbd5e1; --muted: #94a3b8; --rule: #1e293b; --rule-strong: #334155;
+      --accent: #6aa0ff; --accent-hover: #8db6ff; --accent-soft: #14254a;
+      --band: #020617; --band-ink: #f1f5f9; --band-muted: #94a3b8;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+      color-scheme: dark;
+    }
   }
   *, *::before, *::after { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.06rem/1.6 var(--serif); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--accent-soft) 0, var(--paper-2) 520px) no-repeat, var(--paper-2); color: var(--ink); font: 400 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
-  .wrap { width: min(1140px, 100% - clamp(32px, 8vw, 96px)); margin-inline: auto; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  .wrap { width: min(1160px, 100% - clamp(32px, 6vw, 96px)); margin-inline: auto; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
 
-  .site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 4px double var(--rule); }
-  .site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-block: 12px; }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 900 1.6rem/1 var(--display); letter-spacing: -0.01em; }
-  .brand img { width: 44px; height: 44px; border-radius: 50%; padding: 3px; background: #fff; border: 1px solid var(--line); object-fit: contain; }
-  .nav { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; list-style: none; font: 600 0.74rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; }
-  .nav a { text-decoration: none; color: var(--muted); padding-block: 4px; border-bottom: 2px solid transparent; }
-  .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--signal); }
+  /* Header, as on the homepage */
+  .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px 28px; min-height: 84px; }
+  .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; white-space: nowrap; }
+  .brand img { width: clamp(44px, 5vw, 56px); height: clamp(44px, 5vw, 56px); padding: 3px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; object-fit: contain; }
+  .brand span { font: 700 clamp(1.45rem, 1.1rem + 1.1vw, 1.85rem)/1 var(--sans); letter-spacing: -0.02em; }
+  .brand small { margin-left: 8px; font: 600 0.8rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .nav { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; font: 500 0.9rem var(--sans); }
+  .nav a { display: block; padding: 8px 12px; border-radius: 6px; text-decoration: none; color: var(--ink-2); white-space: nowrap; transition: color .15s, background .15s; }
+  .nav a:hover { color: var(--accent); background: var(--accent-soft); }
+  .nav .cta a { margin-left: 10px; padding-inline: 16px; background: var(--accent); color: #fff; font-weight: 600; }
+  .nav .cta a:hover { background: var(--accent-hover); color: #fff; }
+  @media (max-width: 860px) {
+    .site-header .wrap { flex-wrap: wrap; padding-block: 12px 0; min-height: 0; }
+    .site-header nav { width: 100%; margin-inline: -10px; }
+    .nav { flex-wrap: wrap; padding-bottom: 10px; }
+    .nav a { padding: 6px 10px; }
+    .nav .cta a { margin-left: 4px; }
+  }
 
-  main { padding-block: clamp(36px, 6vw, 72px) clamp(48px, 8vw, 96px); }
-  .kicker { display: block; margin-bottom: 14px; font: 700 0.72rem var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--signal); }
-  h1 { margin: 0 0 12px; font: 900 clamp(2.2rem, 5vw, 3.6rem)/1.05 var(--display); letter-spacing: -0.015em; }
-  .lede { margin: 0 0 32px; max-width: 40em; font-size: 1.15rem; font-style: italic; color: var(--muted); }
+  main { flex: 1 0 auto; padding-block: clamp(48px, 7vw, 96px) clamp(64px, 9vw, 112px); }
+  .kicker { display: inline-block; margin: 0 0 22px; padding: 6px 12px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--card); font: 600 0.82rem var(--sans); letter-spacing: 0.04em; color: var(--accent); }
+  h1 { margin: 0 0 16px; font: 700 clamp(2.4rem, 5vw, 3.6rem)/1.08 var(--sans); letter-spacing: -0.035em; }
+  .lede { margin: 0 0 clamp(32px, 5vw, 48px); max-width: 36em; font-size: clamp(1.05rem, 1rem + 0.35vw, 1.22rem); line-height: 1.6; color: var(--ink-2); }
 
-  .apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); border-top: 2px solid var(--rule); }
-  .app { border-bottom: 1px solid var(--line); }
-  .app a { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 22px 22px 24px 0; text-decoration: none; }
-  @media (min-width: 700px) { .app:not(:nth-child(3n+1)) a { padding-left: 22px; } .app:not(:nth-child(3n)) { border-right: 1px solid var(--line); } }
-  .app .tag { font: 700 0.66rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--signal); }
-  .app h2 { margin: 0; font: 700 1.6rem/1.15 var(--display); }
-  .app p { margin: 0; color: var(--muted); font-size: 0.98rem; }
-  .app .go { margin-top: auto; padding-top: 8px; font: 700 0.74rem var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
-  .app .go span { text-decoration: underline; text-decoration-color: var(--signal); text-underline-offset: 4px; }
-  .app a:hover h2 { color: var(--signal); }
-  .app .note { font: 0.8rem var(--sans); color: var(--muted); }
+  /* App cards */
+  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+  .app a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; text-decoration: none; transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .app a:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .app .tag { align-self: start; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 700 0.68rem var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+  .app h2 { margin: 2px 0 0; font: 700 1.3rem/1.25 var(--sans); letter-spacing: -0.02em; }
+  .app a:hover h2 { color: var(--accent); }
+  .app p { margin: 0; color: var(--ink-2); font-size: 0.97rem; }
+  .app .note { color: var(--muted); font: 500 0.84rem var(--sans); }
+  .app .go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 10px; color: var(--accent); font: 600 0.95rem var(--sans); }
+  .app .go::after { content: "\2192"; transition: transform .15s; }
+  .app a:hover .go::after { transform: translateX(3px); }
 
-  .site-footer { border-top: 4px double var(--rule); padding-block: 24px; color: var(--muted); font: 600 0.74rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; text-align: center; }
+  .site-footer { padding-block: 28px; background: var(--band); color: var(--band-muted); font-size: 0.86rem; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  .site-footer a { color: var(--band-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--band-ink); }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/">
       <img src="https://ivarsolutions.net/img/logo/touch.png" alt="" width="52" height="52">
-      Ivar Solutions Inc
+      <span>Ivar Solutions<small>Inc</small></span>
     </a>
     <nav aria-label="Main">
       <ul class="nav">
         <li><a href="/#about">About</a></li>
         <li><a href="/#clients">Clients</a></li>
         <li><a href="/#publications">Publications</a></li>
-        <li><a href="/apps.html" aria-current="page">Apps</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/daylog.html">Daylog</a></li>
+        <li><a href="https://socialtrade.ivarsolutions.net/">Social Trade</a></li>
+        <li class="cta"><a href="/contact.html">Contact</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main class="wrap" id="main">
-  <span class="kicker">Built by Ivar Solutions</span>
+  <p class="kicker">Built by Ivar Solutions</p>
   <h1>Apps</h1>
   <p class="lede">Small, focused tools we build and run on AWS.</p>
 
@@ -89,7 +119,7 @@
         <h2>Daylog</h2>
         <p>A daily log of what you did, with photos. Works offline, syncs to the cloud, and turns your days into a notebook you can page through.</p>
         <span class="note">Sign in with Google to sync</span>
-        <span class="go"><span>Open Daylog</span> &rarr;</span>
+        <span class="go">Open Daylog</span>
       </a>
     </li>
     <li class="app">
@@ -98,7 +128,7 @@
         <h2>Trade Log</h2>
         <p>Record stock trades with buy and sell prices and dates, and see profit and loss by month with a chart and CSV download.</p>
         <span class="note">Private: Google sign-in</span>
-        <span class="go"><span>Open Trade Log</span> &rarr;</span>
+        <span class="go">Open Trade Log</span>
       </a>
     </li>
     <li class="app">
@@ -107,7 +137,7 @@
         <h2>Price Alerts</h2>
         <p>Set a low and high price for any stock. It checks every five minutes while the market is open and notifies your phone when the price leaves the range.</p>
         <span class="note">Private: password required</span>
-        <span class="go"><span>Open Price Alerts</span> &rarr;</span>
+        <span class="go">Open Price Alerts</span>
       </a>
     </li>
     <li class="app">
@@ -115,7 +145,7 @@
         <span class="tag">Markets</span>
         <h2>Market Pulse</h2>
         <p>Stock market news and the US economic calendar in one place, updated through the day.</p>
-        <span class="go"><span>Open Market Pulse</span> &rarr;</span>
+        <span class="go">Open Market Pulse</span>
       </a>
     </li>
     <li class="app">
@@ -123,7 +153,7 @@
         <span class="tag">Interactive</span>
         <h2>The Philosophers' Stemma</h2>
         <p>A map of 247 philosophers across eleven traditions and 2,800 years, linked by the teachers, readers and rivals who carried ideas between them.</p>
-        <span class="go"><span>Explore the map</span> &rarr;</span>
+        <span class="go">Explore the map</span>
       </a>
     </li>
     <li class="app">
@@ -132,14 +162,14 @@
         <h2>Publications Desk</h2>
         <p>Write and publish articles to this site's Publications section, with drafts kept in your browser until you publish.</p>
         <span class="note">For authorized publishers</span>
-        <span class="go"><span>Open the desk</span> &rarr;</span>
+        <span class="go">Open the desk</span>
       </a>
     </li>
   </ul>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap">&copy; 2022&ndash;2026 Ivar Solutions Inc</div>
+  <div class="wrap"><span>&copy; 2022&ndash;2026 Ivar Solutions Inc</span><a href="/">ivarsolutions.net</a></div>
 </footer>
 </body>
 </html>
