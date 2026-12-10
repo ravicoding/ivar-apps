@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPY Gap Watch | Ivar Solutions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="https://ivarsolutions.net/img/logo/touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<style>
+  /* Clean corporate style, same tokens as ivarsolutions.net */
+  :root {
+    --paper: #f5f7fa; --paper-2: #eef2f7; --card: #ffffff; --field: #ffffff; --ink: #0f172a; --ink-2: #334155; --muted: #64748b; --rule: #e2e8f0; --rule-strong: #cbd5e1;
+    --accent: #1d5fd1; --accent-hover: #174ea9; --accent-soft: #eaf1fd; --good: #15803d; --good-soft: #dcfce7; --bad: #c62828; --bad-soft: #fee2e2;
+    --radius: 10px; --shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 16px rgba(15,23,42,.06);
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --serif: var(--sans); --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0b1220; --paper-2: #172238; --card: #111a2e; --field: #0b1220; --ink: #f1f5f9; --ink-2: #cbd5e1; --muted: #94a3b8; --rule: #1e293b; --rule-strong: #334155;
+      --accent: #6aa0ff; --accent-hover: #8db6ff; --accent-soft: #14254a; --good: #4ade80; --good-soft: #12301f; --bad: #f87171; --bad-soft: #3b1518;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+      color-scheme: dark;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(180deg, var(--accent-soft) 0, var(--paper) 460px) no-repeat, var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1100px, 100% - clamp(32px, 6vw, 96px)); margin-inline: auto; }
+  .num { font-variant-numeric: tabular-nums; }
+  [hidden] { display: none !important; }
+
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--card) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; min-height: 68px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; white-space: nowrap; }
+  .brand img { width: 38px; height: 38px; padding: 2px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; }
+  .brand span { font: 700 1.25rem/1 var(--sans); letter-spacing: -0.02em; }
+  .brand small { margin-left: 8px; font: 600 0.68rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+  .kicker { margin: 0; font: 600 0.76rem/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  h1 { margin: 8px 0 0; font: 700 clamp(2rem, 4.4vw, 3rem)/1.08 var(--sans); letter-spacing: -0.035em; }
+  .intro { padding-block: 44px 28px; }
+  .intro p.lede { max-width: 62ch; color: var(--ink-2); margin: 12px 0 0; font-size: 1.05rem; }
+  section { margin-bottom: 20px; padding: clamp(20px, 3vw, 28px); background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th { text-align: left; font: 600 0.72rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 10px; background: var(--paper-2); border-bottom: 1px solid var(--rule-strong); white-space: nowrap; }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  td.r, th.r { text-align: right; }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; }
+  footer { padding-block: 28px 48px; color: var(--muted); font-size: 0.85rem; }
+
+  .status { font: 500 0.85rem var(--sans); color: var(--muted); text-align: right; }
+  .status a { display: inline-block; white-space: nowrap; margin-right: 6px; padding: 7px 11px; border-radius: 6px; font: 500 0.9rem var(--sans); text-decoration: none; color: var(--ink-2); transition: color .15s, background .15s; }
+  .status a:hover { color: var(--accent); background: var(--accent-soft); }
+  .status button { margin-left: 8px; font: 600 0.85rem var(--sans); background: var(--card); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  .status button:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .fires { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .fires li { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 6px 20px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); align-items: baseline; }
+  .fires li.empty { display: block; color: var(--muted); border-style: dashed; text-align: center; }
+  .fires .fname { font: 650 1.05rem var(--sans); }
+  .fires code { display: block; font: 500 0.82rem var(--mono); color: var(--muted); }
+  .fires .when { color: var(--muted); font-size: 0.88rem; }
+  @media (max-width: 820px) { .fires li { grid-template-columns: 1fr; } }
+
+  h2 { margin: 0 0 16px; font: 700 1.35rem/1.25 var(--sans); letter-spacing: -0.025em; }
+  .latest { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: start; }
+  .gapline { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font: 700 0.72rem var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+  .badge.down { color: var(--bad); background: var(--bad-soft); } .badge.up { color: var(--good); background: var(--good-soft); } .badge.flat { color: var(--muted); background: var(--paper-2); }
+  .big { font: 700 clamp(2.2rem, 4.6vw, 3rem)/1 var(--sans); letter-spacing: -0.035em; }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; }
+  .facts div { padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper-2); }
+  .facts dt { font: 600 0.72rem var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 2px 0 0; font: 650 1.15rem var(--sans); font-variant-numeric: tabular-nums; }
+  .target { padding: 16px; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .target + .target { margin-top: 10px; }
+  .target .row { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .target .name { font: 650 1.08rem var(--sans); }
+  .target .state { padding: 2px 10px; border-radius: 999px; font: 700 0.7rem var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+  .state.hit { color: var(--good); background: var(--good-soft); } .state.open { color: var(--accent); background: var(--accent-soft); }
+  .bar { position: relative; height: 8px; margin: 14px 0 8px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+  .bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 999px; }
+  .bar.hit i { background: var(--good); }
+  .target .meta { font-size: 0.86rem; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .note { padding: 14px 16px; background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; color: var(--ink-2); }
+  tbody tr.day { cursor: pointer; }
+  tbody tr.day:hover, tbody tr.sel { background: var(--accent-soft); }
+  .yes { color: var(--good); font-weight: 600; } .no { color: var(--muted); }
+  @media (max-width: 820px) { .latest { grid-template-columns: 1fr; } .status span { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="https://ivarsolutions.net/img/logo/touch.png" alt="" width="44" height="44">
+      <span>Ivar Solutions<small>Inc</small></span>
+    </a>
+    <div class="status"><a href="https://socialtrade.ivarsolutions.net/">Social Trade</a><a href="rules/">Rules</a><span id="updated">Loading…</span><button id="refresh" type="button">Refresh</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <p class="kicker">Market tools</p>
+    <h1>SPY Gap Watch</h1>
+    <p class="lede">Checked every 10 minutes from 9:30 to 4:00 ET on weekdays. A gap up targets yesterday's close; a gap down targets yesterday's close (gap fill) and yesterday's high. Checks are kept for 7 days.</p>
+  </div>
+
+  <section aria-labelledby="latest-h">
+    <p class="kicker" id="latest-when">Latest check</p>
+    <h2 id="latest-h" hidden>Latest check</h2>
+    <div id="latest"><p class="no">Loading…</p></div>
+  </section>
+
+  <section aria-labelledby="fires-h">
+    <h2 id="fires-h">Rule matches</h2>
+    <p class="no" style="margin:-8px 0 14px;font-size:.9rem">Each rule is recorded once per day, the first time it matches. <a href="rules/">Add or change rules</a>.</p>
+    <ul class="fires" id="fires"></ul>
+  </section>
+
+  <section aria-labelledby="days-h">
+    <h2 id="days-h">Last 7 days</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Session</th><th>Gap</th><th class="r">Gap %</th><th class="r">Open</th><th class="r">Prev close</th><th class="r">Prev high</th><th>Close filled</th><th>High reached</th><th class="r">Checks</th></tr></thead>
+      <tbody id="days"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="checks-h">
+    <h2 id="checks-h">Checks</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Time (ET)</th><th class="r">Price</th><th class="r">Day high</th><th class="r">Day low</th><th class="r">To prev close</th><th class="r">To prev high</th></tr></thead>
+      <tbody id="checks"></tbody>
+    </table></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Data from Yahoo Finance, may be delayed. For information only, not financial advice.</div></footer>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  const API = window.SPY_GAP_API;
+  const $ = (id) => document.getElementById(id);
+  const etTime = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" });
+  const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric" });
+  const money = (n) => n == null ? "–" : n.toFixed(2);
+  const signed = (n, suffix = "") => n == null ? "–" : (n > 0 ? "+" : "") + n.toFixed(2) + suffix;
+  const dayLabel = (d) => dayFmt.format(new Date(d + "T00:00:00Z"));
+  const kind = (t) => t === "GAP UP" ? "up" : t === "GAP DOWN" ? "down" : "flat";
+  const isClose = (t) => t.level.startsWith("yesterday_close");
+  let rows = [], fires = [], selected = null;
+
+  function el(tag, attrs = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) k === "class" ? e.className = v : e.setAttribute(k, v);
+    for (const k of kids) e.append(k);
+    return e;
+  }
+
+  // First check in a session where a target shows as hit.
+  function firstHit(dayRows, pick) {
+    for (const r of [...dayRows].reverse()) { const t = (r.targets || []).find(pick); if (t && t.hit) return r.ts; }
+    return null;
+  }
+
+  function renderLatest(byDay) {
+    const box = $("latest"); box.replaceChildren();
+    if (!rows.length) { box.append(el("p", { class: "note" }, "No checks yet. The first one runs at the next 10-minute mark during market hours (9:30–4:00 ET, weekdays).")); $("latest-when").textContent = "Latest check"; return; }
+    const r = rows[0], dayRows = byDay.get(r.session_date);
+    $("latest-when").textContent = `Latest check · ${dayLabel(r.session_date)}, ${etTime.format(new Date(r.ts))} ET`;
+
+    const left = el("div", {},
+      el("div", { class: "gapline" }, el("span", { class: "badge " + kind(r.gap_type) }, r.gap_type),
+        el("span", { class: "big num" }, signed(r.gap_pct, "%")), el("span", { class: "num no" }, signed(r.gap_usd) + " $")));
+    const dl = el("dl", { class: "facts" });
+    for (const [k, v] of [["Now", r.current], ["Open", r.today_open], ["Prev close", r.yesterday_close], ["Prev high", r.yesterday_high], ["Day high", r.today_high], ["Day low", r.today_low]])
+      dl.append(el("div", {}, el("dt", {}, k), el("dd", { class: "num" }, money(v))));
+    left.append(dl);
+
+    const right = el("div", {});
+    if (!r.targets || !r.targets.length) right.append(el("p", { class: "note" }, `No meaningful gap today (under ${r.threshold_pct}%), so there is no target to watch.`));
+    for (const t of r.targets || []) {
+      const span = t.price - r.today_open;
+      const done = span === 0 ? 1 : Math.min(1, Math.max(0, (r.current - r.today_open) / span));
+      const hitAt = firstHit(dayRows, (x) => x.level === t.level);
+      const name = isClose(t) ? "Yesterday's close · gap fill" : "Yesterday's high · main target";
+      right.append(el("div", { class: "target" },
+        el("div", { class: "row" }, el("span", { class: "name" }, name + " "), el("span", { class: "num" }, money(t.price))),
+        (() => { const b = el("div", { class: "bar" + (t.hit ? " hit" : ""), role: "img", "aria-label": `${Math.round((t.hit ? 1 : done) * 100)}% of the way from open to target` }, el("i")); b.firstChild.style.width = ((t.hit ? 1 : done) * 100) + "%"; return b; })(),
+        el("div", { class: "meta" },
+          el("span", { class: "state " + (t.hit ? "hit" : "open") }, t.hit ? "Hit" + (hitAt ? " · first seen " + etTime.format(new Date(hitAt)) + " ET" : "") : "Not yet"),
+          el("span", { class: "num" }, t.hit ? "" : `${money(Math.abs(t.distance_usd))} away (${Math.abs(t.distance_pct).toFixed(2)}%)`))));
+    }
+    box.append(el("div", { class: "latest" }, left, right));
+  }
+
+  function renderDays(byDay) {
+    const body = $("days"); body.replaceChildren();
+    if (!byDay.size) { body.append(el("tr", {}, el("td", { colspan: "9", class: "no" }, "No sessions recorded yet."))); return; }
+    for (const [day, dr] of byDay) {
+      const r = dr[0]; // latest check of that session = end-of-day state
+      const yn = (pick) => { const t = (r.targets || []).find(pick); if (!t) return el("span", { class: "no" }, "–");
+        const at = firstHit(dr, (x) => x.level === t.level);
+        return t.hit ? el("span", { class: "yes" }, "Yes" + (at ? " · " + etTime.format(new Date(at)) : "")) : el("span", { class: "no" }, "No"); };
+      const tr = el("tr", { class: "day" + (day === selected ? " sel" : ""), tabindex: "0" },
+        el("td", {}, dayLabel(day)), el("td", {}, el("span", { class: "badge " + kind(r.gap_type) }, r.gap_type.replace("NO MEANINGFUL GAP", "None"))),
+        el("td", { class: "r num" }, signed(r.gap_pct, "%")), el("td", { class: "r num" }, money(r.today_open)),
+        el("td", { class: "r num" }, money(r.yesterday_close)), el("td", { class: "r num" }, money(r.yesterday_high)),
+        el("td", {}, yn(isClose)), el("td", {}, yn((t) => !isClose(t))), el("td", { class: "r num" }, String(dr.length)));
+      const pick = () => { selected = day; render(); };
+      tr.addEventListener("click", pick);
+      tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      body.append(tr);
+    }
+  }
+
+  function renderChecks(byDay) {
+    const body = $("checks"); body.replaceChildren();
+    const dr = byDay.get(selected) || [];
+    $("checks-h").textContent = selected ? `Checks · ${dayLabel(selected)}` : "Checks";
+    if (!dr.length) { body.append(el("tr", {}, el("td", { colspan: "6", class: "no" }, "Nothing to show."))); return; }
+    for (const r of dr) {
+      const dist = (pick) => { const t = (r.targets || []).find(pick); if (!t) return "–"; return t.hit ? "hit" : signed(t.distance_usd); };
+      body.append(el("tr", {}, el("td", { class: "num" }, etTime.format(new Date(r.ts))),
+        el("td", { class: "r num" }, money(r.current)), el("td", { class: "r num" }, money(r.today_high)), el("td", { class: "r num" }, money(r.today_low)),
+        el("td", { class: "r num" }, dist(isClose)), el("td", { class: "r num" }, dist((t) => !isClose(t)))));
+    }
+  }
+
+  function renderFires() {
+    const ul = $("fires"); ul.replaceChildren();
+    if (!fires.length) { ul.append(el("li", { class: "empty" }, el("span", { class: "no" }, "No rule has matched in the last 7 days."))); return; }
+    for (const f of fires) {
+      const pct = f.facts && (f.when === "open" ? f.facts.gap_pct : f.facts.change_pct);
+      ul.append(el("li", {},
+        el("span", { class: "when" }, `${dayLabel(f.session_date)} · ${etTime.format(new Date(f.fired_at))} ET`),
+        el("div", {}, el("span", { class: "fname" }, f.rule_name), el("code", {}, f.rule_text)),
+        el("span", { class: "num" }, pct == null ? "" : `${f.when === "open" ? "gap" : "move"} ${signed(pct, "%")} · ${money(f.facts.current)}`)));
+    }
+  }
+
+  function render() {
+    const byDay = new Map(); // newest session first, rows newest first
+    for (const r of rows) { if (!byDay.has(r.session_date)) byDay.set(r.session_date, []); byDay.get(r.session_date).push(r); }
+    if (!byDay.has(selected)) selected = byDay.keys().next().value || null;
+    renderLatest(byDay); renderFires(); renderDays(byDay); renderChecks(byDay);
+  }
+
+  async function load() {
+    if (!API) { $("updated").textContent = "Not configured (config.js missing)"; return; }
+    try {
+      const res = await fetch(API, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      rows = data.rows || []; fires = data.fires || [];
+      rows.sort((a, b) => b.ts.localeCompare(a.ts));
+      render();
+      $("updated").textContent = "Page refreshed " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    } catch (e) {
+      $("updated").textContent = "Couldn't load data (" + e.message + "), retrying…";
+    }
+  }
+  $("refresh").addEventListener("click", load);
+  load();
+  setInterval(load, 60_000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>

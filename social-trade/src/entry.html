@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post and manage trades | Social Trade</title>
+<meta name="description" content="Share a stock or option trade and why you're making it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="https://ivarsolutions.net/img/logo/touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="https://ivarsolutions.net/img/logo/touch.png" alt="" width="52" height="52"><span>Social Trade<small>by Ivar Solutions</small></span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/">Public feed</a></li>
+        <li><a href="https://ivarsolutions.net/">ivarsolutions.net</a></li>
+        <li><a href="https://ivarsolutions.net/spy/">SPY Gap</a></li>
+        <li class="cta"><a href="/entry.html" aria-current="page">Post a trade</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="intro">
+    <p class="kicker"><span class="accent">Post a trade</span> &nbsp;&middot;&nbsp; Social Trade</p>
+    <h1>Share your trade <em>and your reasoning.</em></h1>
+    <p class="lede">Record what you&rsquo;re buying or selling and why. Your post appears on the feed with the date and time, under your Google name.</p>
+  </div>
+
+  <section class="lock" id="lock" hidden aria-labelledby="lockTitle">
+    <p class="kicker" id="lockKicker">Sign in to post</p>
+    <h2 id="lockTitle">Sign in with Google</h2>
+    <p id="lockText">Posting is limited to the site owner. Anyone can read the feed without signing in.</p>
+    <button class="gbtn" id="gBtn" type="button">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Continue with Google
+    </button>
+    <button class="btn ghost" id="otherAccount" type="button" hidden>Sign out and use another account</button>
+    <p class="msg" id="lockMsg" role="alert"></p>
+  </section>
+
+  <div class="layout" id="app" hidden>
+    <form class="panel" id="entryForm" novalidate>
+      <p class="kicker">New trade</p>
+      <div class="grid">
+        <div class="field" data-f="ticker">
+          <label for="ticker">Stock ticker</label>
+          <input id="ticker" name="ticker" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="AAPL" required>
+          <p class="err" id="ticker-err"></p>
+        </div>
+        <fieldset class="field" data-f="asset">
+          <legend>Stock or option</legend>
+          <div class="seg">
+            <label><input type="radio" name="asset" value="stock" checked>Stock</label>
+            <label><input type="radio" name="asset" value="option">Option</label>
+          </div>
+          <p class="err" id="asset-err"></p>
+        </fieldset>
+        <div class="field" data-f="quantity">
+          <label for="quantity" id="qtyLabel">Quantity (shares)</label>
+          <input id="quantity" name="quantity" inputmode="decimal" autocomplete="off" placeholder="100" required>
+          <p class="err" id="quantity-err"></p>
+        </div>
+        <div class="field" data-f="price">
+          <label for="price" id="priceLabel">Price per share ($)</label>
+          <input id="price" name="price" inputmode="decimal" autocomplete="off" placeholder="187.25" required>
+          <p class="err" id="price-err"></p>
+        </div>
+        <fieldset class="field full" data-f="side">
+          <legend>Buy or sell</legend>
+          <div class="seg sides">
+            <label><input type="radio" name="side" value="buy" checked>Buy</label>
+            <label><input type="radio" name="side" value="sell">Sell</label>
+          </div>
+          <p class="err" id="side-err"></p>
+        </fieldset>
+        <div class="field full" data-f="comment">
+          <label for="comment" id="commentLabel">Why are you buying this stock?</label>
+          <textarea id="comment" name="comment" maxlength="1000" required placeholder="Your reasoning: earnings, valuation, a chart setup, news…"></textarea>
+          <span class="count" id="count" aria-hidden="true">0 / 1000</span>
+          <p class="err" id="comment-err"></p>
+        </div>
+      </div>
+      <div class="send-row">
+        <button class="btn arrow" type="submit" id="postBtn">Post trade</button>
+        <p class="preview" id="preview" aria-live="polite"></p>
+      </div>
+      <p class="msg" id="formMsg" role="alert"></p>
+      <p class="ok" id="formOk" role="status"></p>
+    </form>
+
+    <aside aria-label="About posting">
+      <div class="box">
+        <p class="kicker">Posting as</p>
+        <p class="who" id="who"></p>
+        <p><button class="link" type="button" id="signOut">Sign out</button></p>
+      </div>
+      <div class="box">
+        <p class="kicker">What others see</p>
+        <p>Your Google name, the trade and your comment, with the date and time you posted. Your email address is never shown.</p>
+      </div>
+      <div class="box">
+        <p class="kicker">Managing trades</p>
+        <p>Close, reopen or delete your trades under Your trades below. The public feed only shows them.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="mine" id="mine" hidden aria-labelledby="mineTitle">
+    <div class="feed-head"><h2 id="mineTitle">Your trades</h2><a class="link" href="/">View the public feed</a></div>
+    <ol class="feed" id="myFeed" aria-live="polite"></ol>
+    <p class="empty" id="myEmpty" hidden>You haven&rsquo;t posted any trades yet.</p>
+    <p class="msg" id="myMsg" role="alert"></p>
+    <div class="more"><button class="btn ghost" type="button" id="myMore" hidden>Show older trades</button></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><span>&copy; 2026 Ivar Solutions Inc &middot; Posts are personal views, not investment advice.</span><a href="/">Back to the feed</a></div>
+</footer>
+<script src="/config.js"></script>
+<script src="/common.js"></script>
+<script src="/posts.js"></script>
+<script src="/entry.js"></script>
+</body>
+</html>

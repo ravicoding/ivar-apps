@@ -1,0 +1,97 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: SPY gap-fill checker + rule engine - runs every 10 minutes in US market hours, saves each check to DynamoDB (kept 7 days), read by ivarsolutions.net/spy.
+
+Parameters:
+  AppPassword:
+    Type: String
+    NoEcho: true
+    Default: ""
+    AllowedPattern: "^(.{8,})?$"
+    ConstraintDescription: Use at least 8 characters, or leave it blank to turn rule editing off.
+    Description: Password for adding, changing and deleting rules on ivarsolutions.net/spy/rules/. Blank = editing off.
+  GapThresholdPct:
+    Type: String
+    Default: "0.2"
+    Description: Minimum gap size, in percent, to count as a gap.
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: "https://ivarsolutions.net,https://www.ivarsolutions.net"
+    Description: Websites allowed to read the data (scheme + host, no path or trailing slash).
+
+Resources:
+  ChecksTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: ts, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: ts, KeyType: RANGE }
+      TimeToLiveSpecification:
+        AttributeName: expiresAt   # DynamoDB deletes rows after 7 days; the API also filters to 7 days
+        Enabled: true
+
+  GapFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: lambda_function.lambda_handler
+      Runtime: python3.12
+      Timeout: 30
+      MemorySize: 256
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref ChecksTable
+          GAP_THRESHOLD_PCT: !Ref GapThresholdPct
+          RETENTION_DAYS: "7"
+          APP_PASSWORD: !Ref AppPassword
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:PutItem, dynamodb:Query, dynamodb:DeleteItem]
+              Resource: !GetAtt ChecksTable.Arn
+      FunctionUrlConfig:
+        AuthType: NONE        # reads are public; rule changes need the x-app-password header
+        Cors:
+          AllowOrigins: !Ref AllowedOrigins
+          AllowMethods: ["GET", "POST", "PUT", "DELETE"]
+          AllowHeaders: ["content-type", "x-app-password"]
+          MaxAge: 3600
+      Events:
+        # All times are America/New_York, so daylight saving is handled for you.
+        OpeningHalfHour:      # 9:30, 9:40, 9:50
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: "cron(30/10 9 ? * MON-FRI *)"
+            ScheduleExpressionTimezone: America/New_York
+            Input: '{"source": "schedule"}'
+        MainSession:          # 10:00, 10:10 ... 3:50
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: "cron(0/10 10-15 ? * MON-FRI *)"
+            ScheduleExpressionTimezone: America/New_York
+            Input: '{"source": "schedule"}'
+        Close:                # 4:00
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: "cron(0 16 ? * MON-FRI *)"
+            ScheduleExpressionTimezone: America/New_York
+            Input: '{"source": "schedule"}'
+
+  GapFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${GapFunction}
+      RetentionInDays: 14
+
+Outputs:
+  ApiUrl:
+    Description: Read API for the page. deploy-web.sh writes it into config.js.
+    Value: !GetAtt GapFunctionUrl.FunctionUrl
+  TableName:
+    Value: !Ref ChecksTable
+  FunctionName:
+    Value: !Ref GapFunction
