@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Trade | Ivar Solutions Inc</title>
+<meta name="description" content="Stock and option trades people are making, and why.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="https://ivarsolutions.net/img/logo/touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="https://ivarsolutions.net/img/logo/touch.png" alt="" width="52" height="52"><span>Social Trade<small>by Ivar Solutions</small></span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/" aria-current="page">Feed</a></li>
+        <li><a href="https://ivarsolutions.net/">ivarsolutions.net</a></li>
+        <li><a href="https://ivarsolutions.net/spy/">SPY Gap</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="intro">
+    <p class="kicker"><span class="accent">Social Trade</span> &nbsp;&middot;&nbsp; Live feed</p>
+    <h1>What we&rsquo;re trading, <em>and why.</em></h1>
+    <p class="lede">Stock and option trades, with the reasoning behind each one. Newest first.</p>
+  </div>
+
+  <section aria-labelledby="feedTitle">
+    <div class="feed-head"><h2 id="feedTitle">Latest trades</h2><button class="link" type="button" id="refresh">Refresh</button></div>
+    <ol class="feed" id="feed" aria-live="polite"></ol>
+    <p class="empty" id="empty" hidden>No trades posted yet.</p>
+    <p class="msg" id="feedMsg" role="alert"></p>
+    <div class="more"><button class="btn ghost" type="button" id="moreBtn" hidden>Show older trades</button></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><span>&copy; 2026 Ivar Solutions Inc &middot; Posts are personal views, not investment advice.</span><a href="https://ivarsolutions.net/">ivarsolutions.net</a></div>
+</footer>
+<script src="/config.js"></script>
+<script src="/common.js"></script>
+<script src="/posts.js"></script>
+<script src="/feed.js"></script>
+</body>
+</html>

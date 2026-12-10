@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us | Ivar Solutions Inc</title>
+<meta name="description" content="Send Ivar Solutions a message about a project, legacy connectivity, consulting or careers.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Contact Ivar Solutions">
+<meta property="og:description" content="Send us a message about your project.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ivarsolutions.net/contact.html">
+<link rel="icon" href="https://ivarsolutions.net/img/logo/touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+<style>
+  /* Style: clean corporate, same tokens as the homepage */
+  :root {
+    --paper: #ffffff; --paper-2: #f5f7fa; --ink: #0f172a; --ink-2: #334155; --muted: #64748b; --rule: #e2e8f0; --rule-strong: #cbd5e1;
+    --accent: #1d5fd1; --accent-hover: #174ea9; --accent-soft: #eaf1fd; --card: #ffffff; --ok: #15803d; --error: #c62828;
+    --band: #0f172a; --band-ink: #f8fafc; --band-muted: #94a3b8;
+    --radius: 10px; --shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 16px rgba(15,23,42,.06);
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0b1220; --paper-2: #0f172a; --ink: #f1f5f9; --ink-2: #cbd5e1; --muted: #94a3b8; --rule: #1e293b; --rule-strong: #334155;
+      --accent: #6aa0ff; --accent-hover: #8db6ff; --accent-soft: #14254a; --card: #111a2e; --ok: #86efac; --error: #ff8a80;
+      --band: #020617; --band-ink: #f1f5f9; --band-muted: #94a3b8;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+      color-scheme: dark;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; background: linear-gradient(180deg, var(--accent-soft) 0, var(--paper) 560px) no-repeat, var(--paper); color: var(--ink); font: 400 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1160px, 100% - clamp(32px, 6vw, 96px)); margin-inline: auto; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  .kicker { margin: 0; font: 600 0.76rem/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .kicker .accent { color: var(--accent); }
+
+  /* Header, as on the homepage */
+  .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px 28px; min-height: 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; white-space: nowrap; }
+  .brand img { width: 40px; height: 40px; padding: 2px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; object-fit: contain; }
+  .brand span { font: 700 1.3rem/1 var(--sans); letter-spacing: -0.02em; }
+  .brand small { margin-left: 6px; font: 600 0.72rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .nav { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; font: 500 0.9rem var(--sans); }
+  .nav a { display: block; padding: 8px 12px; border-radius: 6px; text-decoration: none; color: var(--ink-2); white-space: nowrap; transition: color .15s, background .15s; }
+  .nav a:hover { color: var(--accent); background: var(--accent-soft); }
+  .nav .cta a { margin-left: 10px; padding-inline: 16px; background: var(--accent); color: #fff; font-weight: 600; }
+  .nav .cta a:hover { background: var(--accent-hover); color: #fff; }
+  @media (max-width: 860px) {
+    .site-header .wrap { flex-wrap: wrap; padding-block: 12px 0; min-height: 0; }
+    .site-header nav { width: 100%; margin-inline: -10px; }
+    .nav { flex-wrap: wrap; padding-bottom: 10px; }
+    .nav a { padding: 6px 10px; }
+    .nav .cta a { margin-left: 4px; }
+  }
+
+  main { flex: 1 0 auto; padding-block: clamp(48px, 7vw, 96px) clamp(64px, 9vw, 112px); }
+  .intro { max-width: 46em; }
+  .intro .kicker { display: inline-block; margin-bottom: 22px; padding: 6px 12px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--card); letter-spacing: 0.04em; text-transform: none; font-size: 0.82rem; }
+  h1 { margin: 0 0 18px; font: 700 clamp(2.3rem, 5vw, 3.6rem)/1.08 var(--sans); letter-spacing: -0.035em; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { margin: 0; max-width: 36em; font-size: clamp(1.05rem, 1rem + 0.35vw, 1.22rem); line-height: 1.6; color: var(--ink-2); }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px; margin-top: clamp(36px, 5vw, 56px); align-items: start; }
+  @media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Form */
+  form, .thanks { padding: clamp(22px, 3vw, 32px); background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; margin-top: 18px; }
+  .full { grid-column: 1 / -1; }
+  @media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .field { display: grid; gap: 6px; min-width: 0; }
+  label, .legend { font: 600 0.85rem var(--sans); color: var(--ink); }
+  label .opt { font-weight: 400; color: var(--muted); }
+  input, select, textarea { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--paper); font: 400 1rem/1.4 var(--sans); color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+  select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%; background-size: 6px 6px; background-repeat: no-repeat; }
+  select option { background: var(--paper); color: var(--ink); }
+  textarea { min-height: 190px; resize: vertical; line-height: 1.55; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: .8; }
+  .field[data-invalid] input, .field[data-invalid] select, .field[data-invalid] textarea { border-color: var(--error); }
+  .err { margin: 0; color: var(--error); font: 500 0.84rem var(--sans); }
+  .err:empty { display: none; }
+  .count { justify-self: end; color: var(--muted); font: 500 0.78rem var(--sans); font-variant-numeric: tabular-nums; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  .send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 24px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: 600 0.95rem var(--sans); cursor: pointer; box-shadow: 0 1px 2px rgba(15,23,42,.12); transition: background .15s; }
+  .btn:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn::after { content: "\2192"; transition: transform .15s; }
+  .btn:hover:not(:disabled)::after { transform: translateX(3px); }
+  .btn:disabled { opacity: .6; cursor: progress; }
+  .privacy { margin: 0; max-width: 30em; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+  .status { margin: 16px 0 0; color: var(--error); font: 500 0.95rem var(--sans); }
+  .status:empty { display: none; }
+
+  .thanks h2 { margin: 14px 0 10px; font: 700 clamp(1.6rem, 3.4vw, 2.2rem)/1.2 var(--sans); letter-spacing: -0.025em; }
+  .thanks p { margin: 0 0 20px; max-width: 36em; font-size: 1.05rem; color: var(--ink-2); }
+  .text-link { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--accent); font: 600 0.95rem var(--sans); text-decoration: none; cursor: pointer; }
+  .text-link::after { content: "\2192"; transition: transform .15s; }
+  .text-link:hover { color: var(--accent-hover); }
+  .text-link:hover::after { transform: translateX(3px); }
+
+  /* Aside */
+  aside { display: grid; gap: 14px; }
+  aside > div { padding: 20px 22px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
+  aside .big { display: inline-block; margin-top: 8px; font: 600 1.05rem/1.3 var(--sans); color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+  aside .big:hover { text-decoration: underline; }
+  address { margin: 8px 0 0; font: 400 1rem/1.6 var(--sans); font-style: normal; color: var(--ink-2); }
+  aside p { margin: 8px 0 0; color: var(--ink-2); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; }
+
+  .site-footer { padding-block: 28px; background: var(--band); color: var(--band-muted); font-size: 0.86rem; }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  .site-footer a { color: var(--band-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--band-ink); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <img src="https://ivarsolutions.net/img/logo/touch.png" alt="" width="52" height="52">
+      <span>Ivar Solutions<small>Inc</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#clients">Clients</a></li>
+        <li><a href="/#publications">Publications</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/daylog.html">Daylog</a></li>
+        <li><a href="https://socialtrade.ivarsolutions.net/">Social Trade</a></li>
+        <li class="cta"><a href="/contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="intro">
+    <p class="kicker"><span class="accent">Contact us</span> &nbsp;&middot;&nbsp; Clarksburg, Maryland</p>
+    <h1>Tell us about <em>your project.</em></h1>
+    <p class="lede">Whether you&rsquo;re planning a new application, connecting a legacy system or looking for consulting help, send us a note and we&rsquo;ll get back to you.</p>
+  </div>
+
+  <div class="layout">
+    <div>
+      <form id="contactForm" novalidate>
+        <p class="kicker">Send a message</p>
+        <div class="grid">
+          <div class="field" data-f="name">
+            <label for="name">Name</label>
+            <input id="name" name="name" autocomplete="name" maxlength="100" required>
+            <p class="err" id="name-err" aria-live="polite"></p>
+          </div>
+          <div class="field" data-f="email">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <p class="err" id="email-err" aria-live="polite"></p>
+          </div>
+          <div class="field" data-f="company">
+            <label for="company">Company <span class="opt">optional</span></label>
+            <input id="company" name="company" autocomplete="organization" maxlength="120">
+            <p class="err" id="company-err" aria-live="polite"></p>
+          </div>
+          <div class="field" data-f="phone">
+            <label for="phone">Phone <span class="opt">optional</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+            <p class="err" id="phone-err" aria-live="polite"></p>
+          </div>
+          <div class="field full" data-f="topic">
+            <label for="topic">What is it about?</label>
+            <select id="topic" name="topic">
+              <option value="New project">A new project</option>
+              <option value="Legacy connectivity">Legacy connectivity</option>
+              <option value="Consulting">Consulting</option>
+              <option value="Careers">Careers</option>
+              <option value="Other">Something else</option>
+            </select>
+            <p class="err" id="topic-err" aria-live="polite"></p>
+          </div>
+          <div class="field full" data-f="message">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" maxlength="5000" required placeholder="A few lines about what you need and your timeline"></textarea>
+            <span class="count" id="count" aria-hidden="true">0 / 5000</span>
+            <p class="err" id="message-err" aria-live="polite"></p>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+        </div>
+        <div class="send-row">
+          <button class="btn" type="submit" id="sendBtn">Send message</button>
+          <p class="privacy">We use your details only to reply to you. We don&rsquo;t share them or add you to a mailing list.</p>
+        </div>
+        <p class="status" id="status" role="alert"></p>
+      </form>
+
+      <div class="thanks" id="thanks" hidden tabindex="-1">
+        <p class="kicker"><span class="accent">Message sent</span></p>
+        <h2>Thank you, <span id="thanksName"></span>.</h2>
+        <p>We&rsquo;ve received your message and will reply to <strong id="thanksEmail"></strong>, usually within two business days.</p>
+        <button class="text-link" type="button" id="again">Send another message</button>
+      </div>
+    </div>
+
+    <aside aria-label="Other ways to reach us">
+      <div>
+        <p class="kicker">Email</p>
+        <a class="big" href="mailto:ivarsolutions2020@gmail.com">ivarsolutions2020@gmail.com</a>
+      </div>
+      <div>
+        <p class="kicker">Office</p>
+        <address>Ivar Solutions Inc<br>11892 Chestnut Branch Way<br>Clarksburg, MD 20871</address>
+        <div class="links"><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=11892+Chestnut+Branch+Way+Clarksburg+MD+20871">View on map</a></div>
+      </div>
+      <div>
+        <p class="kicker">Elsewhere</p>
+        <div class="links">
+          <a class="text-link" href="https://www.linkedin.com/company/ivar-solutions-inc/">LinkedIn</a>
+          <a class="text-link" href="https://twitter.com/ivarsolutions">Twitter</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap"><span>&copy; 2022&ndash;2026 Ivar Solutions Inc</span><a href="/">ivarsolutions.net</a></div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  // contact-api stack (us-east-1). Messages are stored in DynamoDB.
+  const API_URL = 'https://mklo96u0h2.execute-api.us-east-1.amazonaws.com';
+  const shownAt = Date.now();
+  const $ = (id) => document.getElementById(id);
+  const form = $('contactForm'), btn = $('sendBtn'), status = $('status');
+  const FIELDS = ['name', 'email', 'company', 'phone', 'topic', 'message'];
+
+  // Preselect the topic from ?topic=Careers etc.
+  const want = new URLSearchParams(location.search).get('topic');
+  if (want && [...$('topic').options].some((o) => o.value === want)) $('topic').value = want;
+
+  const msg = $('message'), count = $('count');
+  const updateCount = () => { count.textContent = `${msg.value.length} / 5000`; };
+  msg.addEventListener('input', updateCount);
+
+  function setErrors(errors) {
+    let first = null;
+    for (const f of FIELDS) {
+      const box = form.querySelector(`[data-f="${f}"]`), input = $(f), text = errors[f] || '';
+      $(`${f}-err`).textContent = text;
+      if (text) {
+        box.setAttribute('data-invalid', ''); input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', `${f}-err`);
+        first = first || input;
+      } else {
+        box.removeAttribute('data-invalid'); input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby');
+      }
+    }
+    if (first) first.focus();
+    return !first;
+  }
+
+  // Same rules as the API, so most mistakes are caught before sending.
+  function check(d) {
+    const e = {};
+    if (!d.name) e.name = 'Please enter your name.';
+    if (!d.email) e.email = 'Please enter your email address.';
+    else if (!/^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/.test(d.email)) e.email = 'Please enter a valid email address.';
+    if (d.phone && !/^[0-9+().\-\s]{5,}$/.test(d.phone)) e.phone = 'Please enter a valid phone number, or leave it blank.';
+    if (d.message.length < 10) e.message = 'Please write a little more (at least 10 characters).';
+    return e;
+  }
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    status.textContent = '';
+    const data = Object.fromEntries(FIELDS.map((f) => [f, $(f).value.trim()]));
+    if (!setErrors(check(data))) return;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      const res = await fetch(`${API_URL}/contact`, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...data, website: $('website').value, elapsedMs: Date.now() - shownAt }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (res.ok) {
+        $('thanksName').textContent = data.name.split(/\s+/)[0];
+        $('thanksEmail').textContent = data.email;
+        form.hidden = true; $('thanks').hidden = false; $('thanks').focus();
+        form.reset(); updateCount();
+      } else if (body.fields) {
+        setErrors(body.fields);
+      } else if (res.status === 429) {
+        status.textContent = 'Too many messages just now. Please wait a minute and try again.';
+      } else {
+        status.textContent = body.message || 'Something went wrong. Please try again, or email us at ivarsolutions2020@gmail.com.';
+      }
+    } catch {
+      status.textContent = 'We couldn’t reach the server. Check your connection and try again, or email us at ivarsolutions2020@gmail.com.';
+    } finally {
+      btn.disabled = false; btn.textContent = 'Send message';
+    }
+  });
+
+  $('again').addEventListener('click', () => { $('thanks').hidden = true; form.hidden = false; $('name').focus(); });
+})();
+</script>
+</body>
+</html>
