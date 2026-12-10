@@ -71,6 +71,13 @@
   .back { display: inline-block; margin-top: 48px; font: 700 0.8rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; text-underline-offset: 5px; text-decoration-color: var(--signal); }
   .notice { padding: 24px 0; color: var(--muted); font-style: italic; }
 
+  /* Interactive piece linked from the article (/interactive/*.html), shown wider than the text column */
+  .embed { position: relative; left: 50%; width: min(1140px, calc(100vw - 32px)); transform: translateX(-50%); margin: 0 0 40px; }
+  .embed-frame { display: block; width: 100%; height: min(78vh, 760px); min-height: 520px; border: 1px solid var(--rule); background: var(--surface); }
+  .embed-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 8px 0 0; font: 600 0.72rem var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .embed-bar a { color: var(--ink); text-underline-offset: 4px; text-decoration-color: var(--signal); }
+  @media (max-width: 640px) { .embed-frame { height: 80vh; min-height: 480px; } }
+
   .site-footer { border-top: 4px double var(--rule); padding-block: 24px; color: var(--muted); font: 600 0.74rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; text-align: center; }
 </style>
 </head>
@@ -120,6 +127,9 @@
   document.title = `${p.title} | Ivar Solutions Inc`;
   const desc = document.querySelector('meta[name="description"]');
   if (p.summary) desc.setAttribute('content', p.summary);
+  // The first link to a page in /interactive/ (same site only) is shown inline as a live embed.
+  const embedMatch = /\]\((\/interactive\/[a-z0-9-]+\.html)\)/.exec(p.body || '');
+  const embed = embedMatch ? embedMatch[1] : '';
   const updated = p.updatedAt && p.updatedAt.slice(0, 10) !== String(p.publishedAt).slice(0, 10) ? ` &middot; Updated ${esc(formatDate(p.updatedAt))}` : '';
   el.innerHTML = `
     <span class="kicker"><a href="/#publications">Publications and technical papers</a></span>
@@ -130,6 +140,10 @@
       <span>${esc(formatDate(p.publishedAt))}${updated}</span>
     </div>
     ${p.pdf ? `<p class="pdf"><a class="btn" href="/${encodeURI(p.pdf)}">Read the PDF</a></p>` : ''}
+    ${embed ? `<figure class="embed">
+      <iframe class="embed-frame" src="${embed}" title="${esc(p.title)} (interactive)" loading="lazy" allow="fullscreen"></iframe>
+      <figcaption class="embed-bar"><span>Interactive: drag to pan, scroll or pinch to zoom, select anything to read more</span><a href="${embed}" target="_blank" rel="noopener">Open full screen &#8599;</a></figcaption>
+    </figure>` : ''}
     <div class="prose">${markdown(p.body)}</div>
     ${(p.tags || []).length ? `<ul class="tags">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     <a class="back" href="/#publications">&larr; All publications</a>`;
