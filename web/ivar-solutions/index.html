@@ -6,7 +6,7 @@
 <title>Ivar Solutions Inc | Enterprise software for finance, retail and government</title>
 <meta name="description" content="Ivar Solutions designs, builds and connects enterprise applications for the public sector and private industry, including legacy application connectivity.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1526" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Ivar Solutions Inc">
 <meta property="og:description" content="Enterprise software for finance, retail and government.">
 <meta property="og:type" content="website">
@@ -14,211 +14,233 @@
 <link rel="icon" href="https://ivarsolutions.net/img/logo/touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
 <style>
-  /* Style: modern consulting (white, navy and teal, Inter) */
+  /* Style: clean corporate (white, slate, corporate blue, Inter only, rounded cards, stacked section headings) */
   :root {
-    --bg: #ffffff; --alt: #f4f7fb; --card: #ffffff; --ink: #0f1b2d; --muted: #4e5d75; --line: #e2e8f0;
-    --navy: #0b2545; --navy-ink: #ffffff; --teal: #13a89e; --teal-text: #0b7a72; --teal-soft: #e3f5f3;
-    --shadow: 0 1px 2px rgba(15, 27, 45, .06), 0 8px 24px rgba(15, 27, 45, .07);
-    --shadow-lg: 0 2px 4px rgba(15, 27, 45, .06), 0 24px 48px rgba(15, 27, 45, .12);
-    --radius: 14px;
+    --paper: #ffffff; --paper-2: #f5f7fa; --ink: #0f172a; --ink-2: #334155; --muted: #64748b; --rule: #e2e8f0; --rule-strong: #cbd5e1;
+    --accent: #1d5fd1; --accent-hover: #174ea9; --accent-soft: #eaf1fd; --card: #ffffff;
+    --band: #0f172a; --band-ink: #f8fafc; --band-muted: #94a3b8;
+    --radius: 10px; --shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 16px rgba(15,23,42,.06);
     --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b1526; --alt: #0f1c31; --card: #13223a; --ink: #e6edf6; --muted: #a3b2c9; --line: #22334f;
-      --navy: #8fb6ff; --navy-ink: #0b1526; --teal: #2dd4bf; --teal-text: #5eead4; --teal-soft: #12313a;
-      --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
-      --shadow-lg: 0 2px 4px rgba(0, 0, 0, .3), 0 24px 48px rgba(0, 0, 0, .35);
+      --paper: #0b1220; --paper-2: #0f172a; --ink: #f1f5f9; --ink-2: #cbd5e1; --muted: #94a3b8; --rule: #1e293b; --rule-strong: #334155;
+      --accent: #6aa0ff; --accent-hover: #8db6ff; --accent-soft: #14254a; --card: #111a2e;
+      --band: #020617; --band-ink: #f1f5f9; --band-muted: #94a3b8;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
       color-scheme: dark;
     }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.03rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
   img, svg, video { max-width: 100%; display: block; }
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 
-  .wrap { width: min(1160px, 100% - clamp(32px, 6vw, 80px)); margin-inline: auto; }
-  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--navy); color: var(--navy-ink); padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+  .wrap { width: min(1160px, 100% - clamp(32px, 6vw, 96px)); margin-inline: auto; }
+  .skip { position: absolute; left: 16px; top: -60px; z-index: 20; background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 6px; font-weight: 600; text-decoration: none; }
   .skip:focus { top: 12px; }
 
+  .kicker { margin: 0; font: 600 0.76rem/1.4 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .kicker .accent { color: var(--accent); }
+
   /* Header */
-  .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--line); }
-  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px 28px; min-height: 68px; }
-  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 1.18rem/1 var(--sans); letter-spacing: -0.02em; white-space: nowrap; }
-  .brand img { width: 38px; height: 38px; border-radius: 10px; padding: 3px; background: #fff; border: 1px solid var(--line); object-fit: contain; }
-  .nav { display: flex; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; font: 500 0.93rem var(--sans); }
-  .nav a { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--muted); white-space: nowrap; }
-  .nav a:hover { color: var(--ink); background: var(--alt); }
-  .nav .cta a { margin-left: 8px; background: var(--navy); color: var(--navy-ink); font-weight: 600; }
-  .nav .cta a:hover { background: var(--teal); color: #fff; }
+  .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+  .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px 28px; min-height: 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; white-space: nowrap; }
+  .brand img { width: 40px; height: 40px; padding: 2px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; object-fit: contain; }
+  .brand span { font: 700 1.3rem/1 var(--sans); letter-spacing: -0.02em; }
+  .brand small { margin-left: 6px; font: 600 0.72rem var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .nav { display: flex; align-items: center; gap: 2px; margin: 0; padding: 0; list-style: none; font: 500 0.9rem var(--sans); }
+  .nav a { display: block; padding: 8px 12px; border-radius: 6px; text-decoration: none; color: var(--ink-2); white-space: nowrap; transition: color .15s, background .15s; }
+  .nav a:hover { color: var(--accent); background: var(--accent-soft); }
+  .nav .cta a { margin-left: 10px; padding-inline: 16px; background: var(--accent); color: #fff; font-weight: 600; }
+  .nav .cta a:hover { background: var(--accent-hover); color: #fff; }
   @media (max-width: 860px) {
-    .site-header .wrap { flex-wrap: wrap; padding-block: 10px 0; min-height: 0; }
-    .site-header nav { width: 100%; margin-inline: -8px; }
-    .nav { flex-wrap: wrap; gap: 2px; padding-bottom: 8px; font-size: 0.9rem; }
-    .nav a { padding: 6px 8px; }
+    .site-header .wrap { flex-wrap: wrap; padding-block: 12px 0; min-height: 0; }
+    .site-header nav { width: 100%; margin-inline: -10px; }
+    .nav { flex-wrap: wrap; padding-bottom: 10px; }
+    .nav a { padding: 6px 10px; }
     .nav .cta a { margin-left: 4px; }
   }
 
   /* Hero */
-  .hero { position: relative; overflow: hidden; padding-block: clamp(48px, 8vw, 104px) clamp(40px, 6vw, 72px); }
-  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
-    background:
-      radial-gradient(60% 70% at 85% 10%, color-mix(in srgb, var(--teal) 16%, transparent), transparent 70%),
-      radial-gradient(50% 60% at 0% 100%, color-mix(in srgb, var(--navy) 10%, transparent), transparent 70%),
-      radial-gradient(circle, color-mix(in srgb, var(--muted) 22%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px;
-    -webkit-mask: linear-gradient(to bottom, #000 70%, transparent); mask: linear-gradient(to bottom, #000 70%, transparent); }
-  .hero .wrap:not(.facts-wrap) { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 72px); align-items: center; }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 22px; padding: 6px 14px 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--muted); font: 600 0.8rem var(--sans); box-shadow: var(--shadow); }
-  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--teal-soft); }
-  h1 { margin: 0 0 22px; font: 800 clamp(2.4rem, 5.2vw, 4.1rem)/1.05 var(--sans); letter-spacing: -0.035em; color: var(--navy); text-wrap: balance; }
-  @media (prefers-color-scheme: dark) { h1 { color: var(--ink); } }
-  h1 .hl { background: linear-gradient(90deg, var(--teal), color-mix(in srgb, var(--teal) 55%, var(--navy))); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .hero-lede { margin: 0 0 32px; max-width: 34em; font-size: clamp(1.08rem, 1rem + 0.35vw, 1.24rem); color: var(--muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 12px 22px; border-radius: 10px; font: 600 0.98rem var(--sans); text-decoration: none; transition: background .15s, color .15s, border-color .15s, transform .15s; }
-  .btn-primary { background: var(--navy); color: var(--navy-ink); box-shadow: var(--shadow); }
-  .btn-primary:hover { background: var(--teal); color: #fff; transform: translateY(-1px); }
-  .btn-secondary { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
-  .btn-secondary:hover { border-color: var(--teal); color: var(--teal-text); }
-  .btn svg { width: 18px; height: 18px; }
+  .hero { padding-block: clamp(56px, 8vw, 112px) clamp(56px, 7vw, 96px); background: linear-gradient(180deg, var(--accent-soft) 0%, var(--paper) 100%); border-bottom: 1px solid var(--rule); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .hero .kicker { display: inline-block; margin-bottom: 22px; padding: 6px 12px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--card); letter-spacing: 0.04em; text-transform: none; font-size: 0.82rem; }
+  h1 { margin: 0 0 24px; font: 700 clamp(2.4rem, 5.2vw, 4rem)/1.08 var(--sans); letter-spacing: -0.035em; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero-lede { margin: 0 0 34px; max-width: 34em; font-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem); line-height: 1.6; color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 24px; border-radius: 8px; font: 600 0.95rem var(--sans); text-decoration: none; background: var(--accent); color: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.12); transition: background .15s; }
+  .btn:hover { background: var(--accent-hover); }
+  .btn::after { content: "\2192"; transition: transform .15s; }
+  .btn:hover::after { transform: translateX(3px); }
+  .text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font: 600 0.95rem var(--sans); text-decoration: none; }
+  .text-link::after { content: "\2192"; transition: transform .15s; }
+  .text-link:hover { color: var(--accent-hover); }
+  .text-link:hover::after { transform: translateX(3px); }
 
-  /* Integration diagram in a card */
-  .diagram-card { padding: clamp(14px, 2vw, 22px); border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: var(--shadow-lg); }
+  /* Diagram card */
+  .exhibit { margin: 0; padding: 24px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); }
+  .exhibit .kicker { display: block; padding: 0; margin: 0 0 14px; border: 0; background: none; font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; }
   .diagram { width: 100%; height: auto; overflow: visible; }
-  .diagram .box { fill: var(--alt); stroke: var(--line); stroke-width: 1.5; }
-  .diagram .g2 .box { fill: var(--teal-soft); stroke: var(--teal); }
-  .diagram .label { fill: var(--ink); font: 600 15px var(--sans); text-anchor: middle; }
-  .diagram .col { fill: var(--muted); font: 700 11px var(--sans); letter-spacing: 0.1em; text-transform: uppercase; text-anchor: middle; }
-  .diagram .wire { stroke: var(--muted); stroke-width: 1.5; fill: none; opacity: .6; }
-  .diagram .wire-signal { stroke: var(--teal); stroke-width: 3; fill: none; }
-  .diagram .dot { fill: var(--teal); }
+  .diagram .box { fill: var(--paper-2); stroke: var(--rule-strong); stroke-width: 1.25; }
+  .diagram .g2 .box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .diagram .label { fill: var(--ink); font: 500 15px var(--sans); text-anchor: middle; }
+  .diagram .col { fill: var(--muted); font: 600 10.5px var(--sans); letter-spacing: 0.1em; text-transform: uppercase; text-anchor: middle; }
+  .diagram .wire { stroke: var(--rule-strong); stroke-width: 1.5; fill: none; }
+  .diagram .wire-signal { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+  .diagram .dot { fill: var(--accent); }
+  .exhibit figcaption { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
   @media (prefers-reduced-motion: no-preference) {
     .diagram .box, .diagram .label, .diagram .col { animation: appear 0.5s ease-out both; }
     .diagram .g1 { animation-delay: 0.1s; } .diagram .g2 { animation-delay: 0.7s; } .diagram .g3 { animation-delay: 1.4s; }
     .diagram .wire, .diagram .wire-signal { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 0.5s ease-out forwards; }
     .diagram .w1 { animation-delay: 0.4s; } .diagram .w2 { animation-delay: 0.5s; } .diagram .w3 { animation-delay: 0.6s; } .diagram .w4 { animation-delay: 1.15s; }
-    .diagram .dot { animation: appear 0.3s ease-out 1.7s both, pulse 2.4s ease-in-out 2s infinite; transform-origin: 376px 190px; }
+    .diagram .dot { animation: appear 0.3s ease-out 1.7s both; }
   }
   @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
   @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.5); } }
 
-  /* Facts strip under the hero */
-  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(40px, 6vw, 72px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
-  .facts div { padding: 20px 24px; }
-  .facts div + div { border-left: 1px solid var(--line); }
-  .facts b { display: block; font: 800 clamp(1.5rem, 2.6vw, 2rem)/1.1 var(--sans); letter-spacing: -0.03em; color: var(--navy); }
-  @media (prefers-color-scheme: dark) { .facts b { color: var(--ink); } }
+  /* Facts */
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(48px, 6vw, 80px); }
+  .facts div { padding: 22px 24px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .facts b { display: block; margin-bottom: 4px; font: 700 clamp(1.6rem, 2.8vw, 2.2rem)/1.1 var(--sans); letter-spacing: -0.03em; color: var(--accent); }
   .facts span { color: var(--muted); font-size: 0.93rem; }
-  @media (max-width: 680px) { .facts { grid-template-columns: minmax(0, 1fr); } .facts div + div { border-left: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 680px) { .facts { grid-template-columns: minmax(0, 1fr); } }
 
-  /* Sections */
-  .section { padding-block: clamp(56px, 8vw, 104px); }
-  .section.alt { background: var(--alt); border-block: 1px solid var(--line); }
-  .section-head { max-width: 46em; margin-bottom: clamp(28px, 4vw, 44px); }
-  h2 { margin: 0; font: 800 clamp(1.8rem, 3.4vw, 2.6rem)/1.12 var(--sans); letter-spacing: -0.03em; color: var(--navy); text-wrap: balance; }
-  @media (prefers-color-scheme: dark) { h2 { color: var(--ink); } }
-  h2::before { content: ""; display: block; width: 40px; height: 4px; margin-bottom: 18px; border-radius: 2px; background: var(--teal); }
-  h3 { margin: 0; font: 700 1.15rem/1.3 var(--sans); letter-spacing: -0.01em; }
-  .lead { margin: 14px 0 0; font-size: 1.15rem; color: var(--muted); max-width: 40em; }
+  /* Sections: eyebrow label stacked above content */
+  .section { padding-block: clamp(64px, 8vw, 112px); }
+  .section.tint { background: var(--paper-2); border-block: 1px solid var(--rule); }
+  .sec-grid { display: block; }
+  .sec-label { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .sec-label .num { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font: 700 0.72rem/1 var(--sans); letter-spacing: 0.04em; }
+  .sec-label .kicker { color: var(--accent); }
 
-  /* About: founder card */
-  .founder { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
-  .founder img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); background: var(--alt); }
-  .founder h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 800; letter-spacing: -0.02em; }
-  .founder .role { display: inline-block; margin: 10px 0 18px; padding: 4px 12px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-text); font: 600 0.85rem var(--sans); }
-  .founder p { margin: 0 0 14px; color: var(--muted); max-width: 40em; }
-  @media (max-width: 720px) { .founder { grid-template-columns: minmax(0, 1fr); } .founder img { max-width: 260px; } }
+  h2 { margin: 0 0 clamp(24px, 3vw, 40px); font: 700 clamp(1.8rem, 3.4vw, 2.6rem)/1.15 var(--sans); letter-spacing: -0.03em; text-wrap: balance; max-width: 22em; }
+  h3 { margin: 0; font: 650 1.2rem/1.3 var(--sans); letter-spacing: -0.015em; }
 
-  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
-  .pills li { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--alt); color: var(--ink); font: 500 0.86rem var(--sans); }
+  /* About */
+  .founder { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 56px); align-items: start; padding: clamp(20px, 3vw, 36px); background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); }
+  .portrait { margin: 0; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: var(--paper-2); border-radius: var(--radius); }
+  .portrait figcaption { margin-top: 10px; color: var(--muted); font-size: 0.88rem; }
+  .founder h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 700; letter-spacing: -0.02em; }
+  .founder .role { margin: 8px 0 20px; color: var(--accent); }
+  .founder p.body { margin: 0 0 14px; max-width: 40em; font-size: 1.05rem; line-height: 1.7; color: var(--ink-2); }
+  .expertise { margin: 24px 0 0; padding: 18px 0 0; border-top: 1px solid var(--rule); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; font: 500 0.86rem var(--sans); color: var(--ink-2); }
+  .tags li { padding: 5px 12px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 999px; }
+  @media (max-width: 720px) { .founder { grid-template-columns: minmax(0, 1fr); } .portrait { max-width: 300px; } }
 
-  /* What we do: service cards */
-  .what-head { margin-top: clamp(48px, 7vw, 80px); }
-  .what { margin: 0; font: 800 clamp(1.4rem, 2.4vw, 1.8rem)/1.2 var(--sans); letter-spacing: -0.02em; }
-  .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; padding: 0; }
-  .services > div { position: relative; padding: 24px 22px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); transition: border-color .15s, box-shadow .15s, transform .15s; }
-  .services > div:hover { border-color: color-mix(in srgb, var(--teal) 55%, var(--line)); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
-  .services .ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 12px; background: var(--teal-soft); color: var(--teal-text); }
-  .services .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .services dt { font: 700 1.08rem/1.3 var(--sans); }
-  .services dd { margin: 6px 0 0; color: var(--muted); font-size: 0.97rem; }
+  /* Services */
+  .what-block { margin-top: clamp(56px, 7vw, 88px); }
+  .what-block .lead { margin: 0 0 clamp(28px, 4vw, 40px); max-width: 40em; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.6; color: var(--ink-2); }
+  .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; counter-reset: svc; }
+  .services > div { padding: 24px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); counter-increment: svc; transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .services > div:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .services dt { font: 650 1.1rem/1.3 var(--sans); letter-spacing: -0.01em; }
+  .services dt::before { content: counter(svc, decimal-leading-zero); display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 14px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font: 700 0.8rem var(--sans); }
+  .services dd { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
   @media (max-width: 900px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .services { grid-template-columns: minmax(0, 1fr); } }
 
   /* Clients */
   .logos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-  .logo-tile { margin: 0; }
-  li.logo-tile { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); padding: 14px; box-shadow: var(--shadow); }
-  .logo-box { display: grid; place-items: center; height: 110px; padding: 14px; border-radius: 10px; background: #fff; color: #0f1b2d; font: 700 1.05rem var(--sans); }
-  .logo-box img { max-height: 64px; width: auto; max-width: 100%; object-fit: contain; }
-  .logo-tile figcaption { margin-top: 10px; color: var(--muted); font: 600 0.88rem var(--sans); text-align: center; }
+  .logos figure { margin: 0; padding: 22px 20px 16px; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); }
+  .logo-box { display: grid; place-items: center; height: 88px; color: #0f172a; font: 700 1.2rem var(--sans); }
+  .logo-box img { max-height: 56px; width: auto; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; filter: grayscale(1); opacity: .8; transition: filter .2s, opacity .2s; }
+  .logos li:hover .logo-box img { filter: none; opacity: 1; }
+  .logos figcaption { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e2e8f0; color: #64748b; font: 600 0.74rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; text-align: center; }
   @media (max-width: 760px) { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   /* Publications */
-  .papers { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-  .papers li { position: relative; padding: 22px 24px 20px 76px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); transition: border-color .15s, box-shadow .15s; }
-  .papers li:hover { border-color: color-mix(in srgb, var(--teal) 55%, var(--line)); box-shadow: var(--shadow); }
-  .papers li::before { content: ""; position: absolute; left: 22px; top: 22px; width: 38px; height: 38px; border-radius: 10px; background: var(--teal-soft) no-repeat center / 20px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b7a72' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h6'/%3E%3C/svg%3E"); }
-  @media (prefers-color-scheme: dark) { .papers li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235eead4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'/%3E%3Cpath d='M14 3v5h5M9 13h6M9 17h6'/%3E%3C/svg%3E"); } }
-  .papers a.title { font: 700 1.15rem/1.35 var(--sans); letter-spacing: -0.01em; text-decoration: none; color: var(--ink); }
-  .papers a.title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }   /* whole card is clickable */
-  .papers li:hover a.title { color: var(--teal-text); }
-  .papers p { margin: 6px 0 0; color: var(--muted); max-width: 52em; }
-  .papers .meta { position: relative; z-index: 1; margin-top: 10px; color: var(--muted); font: 500 0.84rem var(--sans); }
-  .papers .meta a { color: var(--teal-text); }
-  @media (max-width: 560px) { .papers li { padding: 72px 18px 18px; } .papers li::before { left: 18px; top: 18px; } }
+  .papers { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: paper; }
+  .papers li { position: relative; display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); column-gap: 12px; padding: 22px 24px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); counter-increment: paper; transition: border-color .15s, box-shadow .15s; }
+  .papers li:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+  .papers li::before { content: counter(paper, decimal-leading-zero); grid-row: 1 / span 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font: 700 0.85rem var(--sans); }
+  .papers a.title { grid-column: 2; font: 650 clamp(1.08rem, 1rem + 0.4vw, 1.25rem)/1.35 var(--sans); letter-spacing: -0.015em; text-decoration: none; color: var(--ink); text-wrap: balance; }
+  .papers a.title::after { content: ""; position: absolute; inset: 0; }
+  .papers li:hover a.title { color: var(--accent); }
+  .papers p { grid-column: 2; margin: 6px 0 0; color: var(--ink-2); max-width: 52em; }
+  .papers .meta { grid-column: 2; position: relative; z-index: 1; margin-top: 10px; color: var(--muted); font: 600 0.74rem/1.5 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; }
+  .papers .meta a { color: var(--accent); }
+  @media (max-width: 560px) { .papers li { grid-template-columns: minmax(0, 1fr); } .papers li::before { grid-row: auto; margin-bottom: 10px; } .papers a.title, .papers p, .papers .meta { grid-column: 1; } }
 
   /* Lab */
-  .lab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px; align-items: start; }
-  .lab > div { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+  .lab { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 16px; align-items: start; }
+  .lab > div { padding: 24px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
   .lab h3 { margin-bottom: 8px; }
-  .lab p { margin: 0 0 16px; color: var(--muted); }
-  .lab video { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; background: #000; }
-  .text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--teal-text); font: 600 0.95rem var(--sans); text-decoration: none; }
-  .text-link::after { content: "\2192"; transition: transform .15s; }
-  .text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .text-link:hover::after { transform: translateX(3px); }
+  .lab p { margin: 0 0 16px; color: var(--ink-2); }
+  .lab video { width: 100%; aspect-ratio: 16 / 9; background: #000; margin-top: 14px; border-radius: 8px; }
   @media (max-width: 760px) { .lab { grid-template-columns: minmax(0, 1fr); } }
 
-  /* Skills */
-  .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; }
-  .skills > div { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
-  .skills dt { font: 700 1rem/1.3 var(--sans); }
+  /* Skills table */
+  .skills { margin: 0; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+  .skills > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 8px 24px; padding: 18px 24px; align-items: center; }
+  .skills > div + div { border-top: 1px solid var(--rule); }
+  .skills dt { font: 600 1rem/1.3 var(--sans); }
   .skills dd { margin: 0; }
-  .skills .pills { margin-top: 14px; }
-  @media (max-width: 900px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 520px) { .skills { grid-template-columns: minmax(0, 1fr); } }
+  .skills .tags { margin: 0; }
+  @media (max-width: 560px) { .skills > div { grid-template-columns: minmax(0, 1fr); } }
 
-  /* Contact: navy call-to-action band */
-  .contact { padding-block: clamp(56px, 8vw, 104px); }
-  .contact-card { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px 48px; align-items: end; padding: clamp(28px, 5vw, 56px); border-radius: 24px; background: #0b2545; color: #e8eef7; box-shadow: var(--shadow-lg); }
-  .contact-card::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(50% 80% at 100% 0%, rgba(19, 168, 158, .45), transparent 70%), radial-gradient(circle, rgba(255, 255, 255, .08) 1px, transparent 1.5px) 0 0 / 22px 22px; }
-  .contact-card > * { position: relative; }
-  .contact h2 { color: #fff; }
-  .contact h2::before { background: #2dd4bf; }
-  .email-link { display: inline-block; margin-top: 22px; color: #fff; font: 700 clamp(1.25rem, 3vw, 2rem)/1.2 var(--sans); letter-spacing: -0.02em; text-decoration: underline; text-decoration-color: #2dd4bf; text-decoration-thickness: 2px; text-underline-offset: 8px; overflow-wrap: anywhere; }
-  .email-link:hover { color: #5eead4; }
-  address { margin: 0 0 18px; font-style: normal; font-size: 1.05rem; line-height: 1.6; color: #c8d4e6; }
-  .link-row { display: flex; flex-wrap: wrap; gap: 10px; }
-  .contact .text-link { padding: 9px 14px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 10px; color: #fff; }
-  .contact .text-link:hover { border-color: #2dd4bf; text-decoration: none; }
-  @media (max-width: 760px) { .contact-card { grid-template-columns: minmax(0, 1fr); align-items: start; } }
+  /* Contact */
+  .contact { --error: #c62828; }
+  @media (prefers-color-scheme: dark) { .contact { --error: #ff8a80; } }
+  .contact .lede { margin: 0 0 clamp(28px, 4vw, 40px); max-width: 40em; font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); line-height: 1.6; color: var(--ink-2); }
+  .contact-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 24px; align-items: start; }
+  @media (max-width: 1000px) { .contact-layout { grid-template-columns: minmax(0, 1fr); } }
+  .cform, .thanks { padding: clamp(22px, 3vw, 32px); background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); }
+  .cgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; margin-top: 18px; }
+  .cgrid .full { grid-column: 1 / -1; }
+  @media (max-width: 600px) { .cgrid { grid-template-columns: minmax(0, 1fr); } }
+  .cfield { display: grid; gap: 6px; min-width: 0; }
+  .cfield label { font: 600 0.85rem var(--sans); color: var(--ink); }
+  .cfield label .opt { font-weight: 400; color: var(--muted); }
+  .cfield input, .cfield select, .cfield textarea { width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--paper); font: 400 1rem/1.4 var(--sans); color: var(--ink); transition: border-color .15s, box-shadow .15s; }
+  .cfield select { appearance: none; -webkit-appearance: none; padding-right: 36px; cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 55%, calc(100% - 12px) 55%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .cfield select option { background: var(--paper); color: var(--ink); }
+  .cfield textarea { min-height: 170px; resize: vertical; line-height: 1.55; }
+  .cfield input:focus, .cfield select:focus, .cfield textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .cfield input::placeholder, .cfield textarea::placeholder { color: var(--muted); opacity: .8; }
+  .cfield[data-invalid] input, .cfield[data-invalid] select, .cfield[data-invalid] textarea { border-color: var(--error); }
+  .cerr { margin: 0; color: var(--error); font: 500 0.84rem var(--sans); }
+  .cerr:empty { display: none; }
+  .ccount { justify-self: end; color: var(--muted); font: 500 0.78rem var(--sans); font-variant-numeric: tabular-nums; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .send-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
+  .send-row .btn { border: 0; cursor: pointer; }
+  .send-row .btn:disabled { opacity: .6; cursor: progress; }
+  .privacy { margin: 0; max-width: 30em; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+  .cstatus { margin: 16px 0 0; color: var(--error); font: 500 0.95rem var(--sans); }
+  .cstatus:empty { display: none; }
+  .thanks h3 { margin: 14px 0 10px; font: 700 clamp(1.5rem, 3vw, 2rem)/1.2 var(--sans); letter-spacing: -0.025em; }
+  .thanks p { margin: 0 0 20px; max-width: 36em; font-size: 1.05rem; color: var(--ink-2); }
+  .thanks button { padding: 0; border: 0; background: none; cursor: pointer; }
+  .contact-aside { display: grid; gap: 14px; }
+  .contact-aside > div { padding: 20px 22px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
+  .contact h2 { margin-bottom: 16px; }
+  .email-link { display: inline-block; margin-top: 8px; font: 600 1rem/1.3 var(--sans); color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+  .email-link:hover { text-decoration: underline; }
+  address { margin: 8px 0 0; font: 400 1rem/1.6 var(--sans); font-style: normal; color: var(--ink-2); }
+  .link-row { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 10px; }
 
-  .site-footer { padding-block: 28px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  .site-footer { padding-block: 28px; background: var(--band); color: var(--band-muted); font-size: 0.86rem; }
   .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
-  .site-footer a { color: var(--muted); text-decoration: none; }
-  .site-footer a:hover { color: var(--ink); }
+  .site-footer a { color: var(--band-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--band-ink); }
 
-  @media (max-width: 860px) { .hero .wrap:not(.facts-wrap) { grid-template-columns: minmax(0, 1fr); } .diagram-card { max-width: 520px; } }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .exhibit { max-width: 560px; } }
 </style>
 </head>
 <body>
@@ -228,7 +250,7 @@
   <div class="wrap">
     <a class="brand" href="#home">
       <img src="https://ivarsolutions.net/img/logo/touch.png" alt="" width="52" height="52">
-      Ivar Solutions Inc
+      <span>Ivar Solutions<small>Inc</small></span>
     </a>
     <nav aria-label="Main">
       <ul class="nav">
@@ -237,6 +259,7 @@
         <li><a href="#publications">Publications</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="/daylog.html">Daylog</a></li>
+        <li><a href="https://socialtrade.ivarsolutions.net/">Social Trade</a></li>
         <li class="cta"><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -246,56 +269,53 @@
 <main id="main">
   <section class="hero" id="home">
     <div class="wrap">
-      <div>
-        <span class="eyebrow">Clarksburg, Maryland &middot; Enterprise software</span>
-        <h1>Enterprise software for <span class="hl">finance, retail and government.</span></h1>
-        <p class="hero-lede">Ivar Solutions designs, builds and connects applications for the public sector and private industry, including the legacy systems they still depend on.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="mailto:ivarsolutions2020@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email us</a>
-          <a class="btn btn-secondary" href="#clients">See our clients</a>
+      <div class="hero-grid">
+        <div>
+          <p class="kicker"><span class="accent">Enterprise software</span> &nbsp;&middot;&nbsp; Clarksburg, Maryland</p>
+          <h1>Enterprise software for <em>finance, retail and government.</em></h1>
+          <p class="hero-lede">Ivar Solutions designs, builds and connects applications for the public sector and private industry, including the legacy systems they still depend on.</p>
+          <div class="actions">
+            <a class="btn" href="mailto:ivarsolutions2020@gmail.com">Email us</a>
+            <a class="text-link" href="#clients">See our clients</a>
+          </div>
         </div>
+
+        <figure class="exhibit">
+          <p class="kicker">Exhibit 1</p>
+          <svg class="diagram" viewBox="0 0 520 340" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">How Ivar Solutions connects systems</title>
+            <desc id="diagram-desc">Web, client-server and n-tier applications connect through integration services to legacy applications.</desc>
+            <g class="g1">
+              <text class="col" x="86" y="34">Applications</text>
+              <rect class="box" x="16" y="56" width="140" height="64" rx="2"/>
+              <text class="label" x="86" y="93">Web apps</text>
+              <rect class="box" x="16" y="144" width="140" height="64" rx="2"/>
+              <text class="label" x="86" y="181">Client-server</text>
+              <rect class="box" x="16" y="232" width="140" height="64" rx="2"/>
+              <text class="label" x="86" y="269">n-tier apps</text>
+            </g>
+            <path class="wire w1" d="M156 88 H206"/>
+            <path class="wire w2" d="M156 176 H206"/>
+            <path class="wire w3" d="M156 264 H206"/>
+            <g class="g2">
+              <text class="col" x="266" y="34">Our work</text>
+              <rect class="box" x="206" y="56" width="120" height="240" rx="2"/>
+              <text class="label" x="266" y="170">Integration</text>
+              <text class="label" x="266" y="192">services</text>
+            </g>
+            <path class="wire-signal w4" d="M326 176 H376"/>
+            <g class="g3">
+              <text class="col" x="440" y="34">Existing systems</text>
+              <rect class="box" x="376" y="116" width="128" height="120" rx="2"/>
+              <text class="label" x="440" y="170">Legacy</text>
+              <text class="label" x="440" y="192">applications</text>
+            </g>
+            <circle class="dot" cx="376" cy="176" r="4.5"/>
+          </svg>
+          <figcaption>Web, client-server and n-tier applications connect through our integration services to the legacy systems behind them.</figcaption>
+        </figure>
       </div>
 
-      <div class="diagram-card">
-        <svg class="diagram" viewBox="0 0 520 340" role="img" aria-labelledby="diagram-title diagram-desc">
-          <title id="diagram-title">How Ivar Solutions connects systems</title>
-          <desc id="diagram-desc">Web, client-server and n-tier applications connect through integration services to legacy applications.</desc>
-
-          <g class="g1">
-            <text class="col" x="86" y="34">Applications</text>
-            <rect class="box" x="16" y="56" width="140" height="64" rx="12"/>
-            <text class="label" x="86" y="93">Web apps</text>
-            <rect class="box" x="16" y="144" width="140" height="64" rx="12"/>
-            <text class="label" x="86" y="181">Client-server</text>
-            <rect class="box" x="16" y="232" width="140" height="64" rx="12"/>
-            <text class="label" x="86" y="269">n-tier apps</text>
-          </g>
-
-          <path class="wire w1" d="M156 88 H206"/>
-          <path class="wire w2" d="M156 176 H206"/>
-          <path class="wire w3" d="M156 264 H206"/>
-
-          <g class="g2">
-            <text class="col" x="266" y="34">Our work</text>
-            <rect class="box" x="206" y="56" width="120" height="240" rx="12"/>
-            <text class="label" x="266" y="170">Integration</text>
-            <text class="label" x="266" y="190">services</text>
-          </g>
-
-          <path class="wire-signal w4" d="M326 176 H376"/>
-
-          <g class="g3">
-            <text class="col" x="440" y="34">Existing systems</text>
-            <rect class="box" x="376" y="116" width="128" height="120" rx="12"/>
-            <text class="label" x="440" y="170">Legacy</text>
-            <text class="label" x="440" y="190">applications</text>
-          </g>
-          <circle class="dot" cx="376" cy="176" r="5"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="wrap facts-wrap">
       <div class="facts">
         <div><b>25+ years</b><span>designing and building enterprise software</span></div>
         <div><b>3 sectors</b><span>finance, retail and government</span></div>
@@ -304,147 +324,187 @@
     </div>
   </section>
 
-  <section class="section alt" id="about">
-    <div class="wrap">
-      <div class="section-head"><h2>About us</h2></div>
-      <div class="founder">
-        <img src="img/raveen.jpg" alt="Portrait of Raveendranath Nare" width="480" height="596" loading="lazy">
-        <div>
-          <h3>Raveendranath &ldquo;Raveen&rdquo; Nare</h3>
-          <p class="role">Principal Consultant and Technical Lead</p>
-          <p>Raveen has more than 25 years of experience designing and building enterprise software for federal agencies, financial services, telecom and e-commerce. His work covers microservices, cloud deployment, secure system design and AI-assisted search.</p>
-          <p>He leads distributed teams and turns complex business processes into fast, maintainable applications, with a steady focus on accessible, easy-to-use interfaces.</p>
-          <ul class="pills">
-            <li>Java &amp; Spring Boot</li>
-            <li>Microservices</li>
-            <li>Angular</li>
-            <li>Node.js</li>
-            <li>Python</li>
-            <li>AWS &amp; OpenShift</li>
-            <li>LLM integration</li>
-          </ul>
+  <section class="section" id="about">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="num">01</span><p class="kicker">About us</p></div>
+      <div>
+        <div class="founder">
+          <figure class="portrait">
+            <img src="img/raveen.jpg" alt="Portrait of Raveendranath Nare" width="480" height="596" loading="lazy">
+            <figcaption>Raveen Nare, founder of Ivar Solutions</figcaption>
+          </figure>
+          <div>
+            <h3>Raveendranath &ldquo;Raveen&rdquo; Nare</h3>
+            <p class="kicker role">Principal Consultant and Technical Lead</p>
+            <p class="body first">Raveen has more than 25 years of experience designing and building enterprise software for federal agencies, financial services, telecom and e-commerce. His work covers microservices, cloud deployment, secure system design and AI-assisted search.</p>
+            <p class="body">He leads distributed teams and turns complex business processes into fast, maintainable applications, with a steady focus on accessible, easy-to-use interfaces.</p>
+            <div class="expertise">
+              <p class="kicker">Expertise</p>
+              <ul class="tags">
+                <li>Java &amp; Spring Boot</li>
+                <li>Microservices</li>
+                <li>Angular</li>
+                <li>Node.js</li>
+                <li>Python</li>
+                <li>AWS &amp; OpenShift</li>
+                <li>LLM integration</li>
+              </ul>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="section-head what-head">
-        <h3 class="what">What we do</h3>
-        <p class="lead">We provide complete solutions for enterprise applications, with hands-on experience across the whole life of a project. We've built innovative solutions in the financial, retail and government sectors.</p>
-      </div>
-      <dl class="services">
-        <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="8.5" y="14" width="7" height="7" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg></span><dt>Design</dt><dd>Architecture for client-server, web and n-tier applications.</dd></div>
-        <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><dt>Development</dt><dd>Building new products and extending existing ones.</dd></div>
-        <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/></svg></span><dt>Testing</dt><dd>Making sure applications work before they go live.</dd></div>
-        <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c4-1 6-3 7-7l4-4a3 3 0 0 1 4 4l-4 4c-4 1-6 3-7 7z"/><path d="M8 16l-3 3M12 8 9 6 5 7l3 3"/></svg></span><dt>Implementation</dt><dd>Getting applications into production for your teams.</dd></div>
-        <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span><dt>Documentation</dt><dd>Clear technical records your team can keep using.</dd></div>
-        <div><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><dt>Legacy connectivity</dt><dd>Linking older applications to current systems.</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="section" id="clients">
-    <div class="wrap">
-      <div class="section-head"><h2>Clients and projects</h2></div>
-      <ul class="logos">
-        <li class="logo-tile">
-          <figure class="logo-tile">
-            <div class="logo-box"><img src="https://ivarsolutions.net/img/galleryPhotos/ebay.jpeg" alt="eBay" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div>
-            <figcaption>eBay</figcaption>
-          </figure>
-        </li>
-        <li class="logo-tile">
-          <figure class="logo-tile">
-            <div class="logo-box"><img src="https://ivarsolutions.net/img/galleryPhotos/finra.jpeg" alt="FINRA" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div>
-            <figcaption>FINRA</figcaption>
-          </figure>
-        </li>
-        <li class="logo-tile">
-          <figure class="logo-tile">
-            <div class="logo-box"><img src="https://ivarsolutions.net/img/galleryPhotos/dhs.jpeg" alt="DHS" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div>
-            <figcaption>DHS</figcaption>
-          </figure>
-        </li>
-        <li class="logo-tile">
-          <figure class="logo-tile">
-            <div class="logo-box"><img src="https://ivarsolutions.net/img/galleryPhotos/ssa.jpeg" alt="SSA" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div>
-            <figcaption>SSA</figcaption>
-          </figure>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section alt" id="publications">
-    <div class="wrap">
-      <div class="section-head"><h2>Publications and technical papers</h2></div>
-      <ul class="papers" id="papers">
-        <li>
-          <a class="title" href="https://ivarsolutions.net/docs/Improving%20productivity%20through%20RPA.pdf">Improving productivity through RPA (Robotic Process Automation)</a>
-          <p>How software robots can take over repetitive work in digital systems, and what that means for productivity.</p>
-          <div class="meta">PDF</div>
-        </li>
-        <li>
-          <a class="title" href="https://ivarsolutions.net/docs/ResearchPaper_Website.pdf">Decentralized Distributed Machine Learning through Adapted Data Parallelism</a>
-          <p>Training machine learning models across many ordinary machines for people who don't have powerful hardware.</p>
-          <div class="meta">PDF. Author: <a href="https://amruth21.github.io/">Amruth Nare</a></div>
-        </li>
-        <li>
-          <a class="title" href="https://ivarsolutions.net/docs/Module%20Federation%20_%20Journey%20of%20Micro%20FrontEnds%20with%20Angular.pdf">Module Federation: Journey of Micro Frontends with Angular</a>
-          <p>Applying the microservices approach to the front end by splitting large single-page apps into smaller pieces.</p>
-          <div class="meta">PDF</div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="lab">
-    <div class="wrap">
-      <div class="section-head"><h2>From the lab</h2></div>
-      <div class="lab">
-        <div>
-          <h3>Shortage Twitter bot</h3>
-          <p>A bot that posts shortage updates on Twitter.</p>
-          <a class="text-link" href="https://twitter.com/ShortageTracker">Follow @ShortageTracker</a>
-        </div>
-        <div>
-          <h3>Blender render</h3>
-          <video controls preload="metadata" playsinline aria-label="Water planet animation rendered in Blender">
-            <source src="https://ivarsolutions.net/img/waterplanet20000-0119.mp4" type="video/mp4">
-            Your browser doesn't support video. <a href="https://ivarsolutions.net/img/waterplanet20000-0119.mp4">Download the video</a>.
-          </video>
+        <div class="what-block">
+          <h2>What we do</h2>
+          <p class="lead">We provide complete solutions for enterprise applications, with hands-on experience across the whole life of a project. We&rsquo;ve built innovative solutions in the financial, retail and government sectors.</p>
+          <dl class="services">
+            <div><dt>Design</dt><dd>Architecture for client-server, web and n-tier applications.</dd></div>
+            <div><dt>Development</dt><dd>Building new products and extending existing ones.</dd></div>
+            <div><dt>Testing</dt><dd>Making sure applications work before they go live.</dd></div>
+            <div><dt>Implementation</dt><dd>Getting applications into production for your teams.</dd></div>
+            <div><dt>Documentation</dt><dd>Clear technical records your team can keep using.</dd></div>
+            <div><dt>Legacy connectivity</dt><dd>Linking older applications to current systems.</dd></div>
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="skills">
-    <div class="wrap">
-      <div class="section-head"><h2>Skills</h2></div>
-      <dl class="skills">
-        <div><dt>Languages</dt><dd><ul class="pills"><li>Java</li><li>C++</li><li>Python</li><li>JavaScript</li></ul></dd></div>
-        <div><dt>Machine learning and data</dt><dd><ul class="pills"><li>TensorFlow</li><li>pandas</li><li>conda</li></ul></dd></div>
-        <div><dt>Web</dt><dd><ul class="pills"><li>Node</li><li>React</li></ul></dd></div>
-        <div><dt>Cloud and tooling</dt><dd><ul class="pills"><li>AWS</li><li>Docker</li><li>Git</li></ul></dd></div>
-      </dl>
+  <section class="section tint" id="clients">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="num">02</span><p class="kicker">Clients</p></div>
+      <div>
+        <h2>Clients and projects</h2>
+        <ul class="logos">
+          <li><figure><div class="logo-box"><img src="https://ivarsolutions.net/img/galleryPhotos/ebay.jpeg" alt="eBay" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div><figcaption>eBay</figcaption></figure></li>
+          <li><figure><div class="logo-box"><img src="https://ivarsolutions.net/img/galleryPhotos/finra.jpeg" alt="FINRA" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div><figcaption>FINRA</figcaption></figure></li>
+          <li><figure><div class="logo-box"><img src="https://ivarsolutions.net/img/galleryPhotos/dhs.jpeg" alt="DHS" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div><figcaption>DHS</figcaption></figure></li>
+          <li><figure><div class="logo-box"><img src="https://ivarsolutions.net/img/galleryPhotos/ssa.jpeg" alt="SSA" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:this.alt}))"></div><figcaption>SSA</figcaption></figure></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="contact-card">
-        <div>
-          <h2>Contact</h2>
-          <a class="email-link" href="mailto:ivarsolutions2020@gmail.com">ivarsolutions2020@gmail.com</a>
+  <section class="section" id="publications">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="num">03</span><p class="kicker">Insights</p></div>
+      <div>
+        <h2>Publications and technical papers</h2>
+        <ul class="papers" id="papers">
+          <li>
+            <a class="title" href="https://ivarsolutions.net/docs/Improving%20productivity%20through%20RPA.pdf">Improving productivity through RPA (Robotic Process Automation)</a>
+            <p>How software robots can take over repetitive work in digital systems, and what that means for productivity.</p>
+            <div class="meta">PDF</div>
+          </li>
+          <li>
+            <a class="title" href="https://ivarsolutions.net/docs/ResearchPaper_Website.pdf">Decentralized Distributed Machine Learning through Adapted Data Parallelism</a>
+            <p>Training machine learning models across many ordinary machines for people who don&rsquo;t have powerful hardware.</p>
+            <div class="meta">PDF. Author: <a href="https://amruth21.github.io/">Amruth Nare</a></div>
+          </li>
+          <li>
+            <a class="title" href="https://ivarsolutions.net/docs/Module%20Federation%20_%20Journey%20of%20Micro%20FrontEnds%20with%20Angular.pdf">Module Federation: Journey of Micro Frontends with Angular</a>
+            <p>Applying the microservices approach to the front end by splitting large single-page apps into smaller pieces.</p>
+            <div class="meta">PDF</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint" id="lab">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="num">04</span><p class="kicker">Lab</p></div>
+      <div>
+        <h2>From the lab</h2>
+        <div class="lab">
+          <div>
+            <h3>Shortage Twitter bot</h3>
+            <p>A bot that posts shortage updates on Twitter.</p>
+            <a class="text-link" href="https://twitter.com/ShortageTracker">Follow @ShortageTracker</a>
+          </div>
+          <div>
+            <h3>Blender render</h3>
+            <video controls preload="metadata" playsinline aria-label="Water planet animation rendered in Blender">
+              <source src="https://ivarsolutions.net/img/waterplanet20000-0119.mp4" type="video/mp4">
+              Your browser doesn't support video. <a href="https://ivarsolutions.net/img/waterplanet20000-0119.mp4">Download the video</a>.
+            </video>
+          </div>
         </div>
-        <div>
-          <address>
-            Ivar Solutions Inc<br>
-            11892 Chestnut Branch Way<br>
-            Clarksburg, MD 20871
-          </address>
-          <div class="link-row">
-            <a class="text-link" href="https://www.linkedin.com/company/ivar-solutions-inc/">LinkedIn</a>
-            <a class="text-link" href="https://twitter.com/ivarsolutions">Twitter</a>
-            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=11892+Chestnut+Branch+Way+Clarksburg+MD+20871">View on map</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="num">05</span><p class="kicker">Skills</p></div>
+      <div>
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd><ul class="tags"><li>Java</li><li>C++</li><li>Python</li><li>JavaScript</li></ul></dd></div>
+          <div><dt>Machine learning and data</dt><dd><ul class="tags"><li>TensorFlow</li><li>pandas</li><li>conda</li></ul></dd></div>
+          <div><dt>Web</dt><dd><ul class="tags"><li>Node</li><li>React</li></ul></dd></div>
+          <div><dt>Cloud and tooling</dt><dd><ul class="tags"><li>AWS</li><li>Docker</li><li>Git</li></ul></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint contact" id="contact">
+    <div class="wrap sec-grid">
+      <div class="sec-label"><span class="num">06</span><p class="kicker">Contact</p></div>
+      <div>
+        <h2>Tell us about your project</h2>
+        <p class="lede">Whether you&rsquo;re planning a new application, connecting a legacy system or looking for consulting help, send us a note and we&rsquo;ll get back to you.</p>
+        <div class="contact-layout">
+          <div>
+            <form class="cform" id="contactForm" novalidate>
+              <p class="kicker">Send a message</p>
+              <div class="cgrid">
+                <div class="cfield" data-f="name"><label for="cName">Name</label><input id="cName" name="name" autocomplete="name" maxlength="100" required><p class="cerr" id="cName-err" aria-live="polite"></p></div>
+                <div class="cfield" data-f="email"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" autocomplete="email" maxlength="254" required><p class="cerr" id="cEmail-err" aria-live="polite"></p></div>
+                <div class="cfield" data-f="company"><label for="cCompany">Company <span class="opt">optional</span></label><input id="cCompany" name="company" autocomplete="organization" maxlength="120"><p class="cerr" id="cCompany-err" aria-live="polite"></p></div>
+                <div class="cfield" data-f="phone"><label for="cPhone">Phone <span class="opt">optional</span></label><input id="cPhone" name="phone" type="tel" autocomplete="tel" maxlength="40"><p class="cerr" id="cPhone-err" aria-live="polite"></p></div>
+                <div class="cfield full" data-f="topic"><label for="cTopic">What is it about?</label>
+                  <select id="cTopic" name="topic">
+                    <option value="New project">A new project</option>
+                    <option value="Legacy connectivity">Legacy connectivity</option>
+                    <option value="Consulting">Consulting</option>
+                    <option value="Careers">Careers</option>
+                    <option value="Other">Something else</option>
+                  </select><p class="cerr" id="cTopic-err" aria-live="polite"></p></div>
+                <div class="cfield full" data-f="message"><label for="cMessage">Message</label><textarea id="cMessage" name="message" maxlength="5000" required placeholder="A few lines about what you need and your timeline"></textarea><span class="ccount" id="cCount" aria-hidden="true">0 / 5000</span><p class="cerr" id="cMessage-err" aria-live="polite"></p></div>
+                <div class="hp" aria-hidden="true"><label for="cWebsite">Leave this empty</label><input id="cWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+              </div>
+              <div class="send-row">
+                <button class="btn" type="submit" id="cSend">Send message</button>
+                <p class="privacy">We use your details only to reply to you. We don&rsquo;t share them or add you to a mailing list.</p>
+              </div>
+              <p class="cstatus" id="cStatus" role="alert"></p>
+            </form>
+            <div class="thanks" id="cThanks" hidden tabindex="-1">
+              <p class="kicker"><span class="accent">Message sent</span></p>
+              <h3>Thank you, <span id="cThanksName"></span>.</h3>
+              <p>We&rsquo;ve received your message and will reply to <strong id="cThanksEmail"></strong>, usually within two business days.</p>
+              <button class="text-link" type="button" id="cAgain">Send another message</button>
+            </div>
+          </div>
+
+          <div class="contact-aside">
+            <div>
+              <p class="kicker">Email</p>
+              <a class="email-link" href="mailto:ivarsolutions2020@gmail.com">ivarsolutions2020@gmail.com</a>
+            </div>
+            <div>
+              <p class="kicker">Office</p>
+              <address>Ivar Solutions Inc<br>11892 Chestnut Branch Way<br>Clarksburg, MD 20871</address>
+              <div class="link-row"><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=11892+Chestnut+Branch+Way+Clarksburg+MD+20871">View on map</a></div>
+            </div>
+            <div>
+              <p class="kicker">Elsewhere</p>
+              <div class="link-row">
+                <a class="text-link" href="https://www.linkedin.com/company/ivar-solutions-inc/">LinkedIn</a>
+                <a class="text-link" href="https://twitter.com/ivarsolutions">Twitter</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -475,6 +535,68 @@
         </li>`;
     }).join('');
     list.insertAdjacentHTML('afterbegin', html);
+  })();
+</script>
+<script>
+  // Contact form: posts to the contact-api stack (us-east-1), which stores the message in DynamoDB.
+  // Same rules as contact.html and the API.
+  (() => {
+    const API_URL = 'https://mklo96u0h2.execute-api.us-east-1.amazonaws.com';
+    const shownAt = Date.now();
+    const $ = (id) => document.getElementById(id);
+    const form = $('contactForm'), btn = $('cSend'), status = $('cStatus');
+    const IDS = { name: 'cName', email: 'cEmail', company: 'cCompany', phone: 'cPhone', topic: 'cTopic', message: 'cMessage' };
+    const msg = $('cMessage'), count = $('cCount');
+    const updateCount = () => { count.textContent = `${msg.value.length} / 5000`; };
+    msg.addEventListener('input', updateCount);
+
+    function setErrors(errors) {
+      let first = null;
+      for (const [f, id] of Object.entries(IDS)) {
+        const box = form.querySelector(`[data-f="${f}"]`), input = $(id), text = errors[f] || '';
+        $(`${id}-err`).textContent = text;
+        if (text) { box.setAttribute('data-invalid', ''); input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', `${id}-err`); first = first || input; }
+        else { box.removeAttribute('data-invalid'); input.removeAttribute('aria-invalid'); input.removeAttribute('aria-describedby'); }
+      }
+      if (first) first.focus();
+      return !first;
+    }
+    function check(d) {
+      const e = {};
+      if (!d.name) e.name = 'Please enter your name.';
+      if (!d.email) e.email = 'Please enter your email address.';
+      else if (!/^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[A-Za-z]{2,}$/.test(d.email)) e.email = 'Please enter a valid email address.';
+      if (d.phone && !/^[0-9+().\-\s]{5,}$/.test(d.phone)) e.phone = 'Please enter a valid phone number, or leave it blank.';
+      if (d.message.length < 10) e.message = 'Please write a little more (at least 10 characters).';
+      return e;
+    }
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      status.textContent = '';
+      const data = Object.fromEntries(Object.entries(IDS).map(([f, id]) => [f, $(id).value.trim()]));
+      if (!setErrors(check(data))) return;
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(`${API_URL}/contact`, {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ ...data, website: $('cWebsite').value, elapsedMs: Date.now() - shownAt }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok) {
+          $('cThanksName').textContent = data.name.split(/\s+/)[0];
+          $('cThanksEmail').textContent = data.email;
+          form.hidden = true; $('cThanks').hidden = false; $('cThanks').focus();
+          form.reset(); updateCount();
+        } else if (body.fields) setErrors(body.fields);
+        else if (res.status === 429) status.textContent = 'Too many messages just now. Please wait a minute and try again.';
+        else status.textContent = body.message || 'Something went wrong. Please try again, or email us at ivarsolutions2020@gmail.com.';
+      } catch {
+        status.textContent = 'We couldn\u2019t reach the server. Check your connection and try again, or email us at ivarsolutions2020@gmail.com.';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Send message';
+      }
+    });
+    $('cAgain').addEventListener('click', () => { $('cThanks').hidden = true; form.hidden = false; $('cName').focus(); });
   })();
 </script>
 </body>

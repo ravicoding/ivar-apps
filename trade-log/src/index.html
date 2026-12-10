@@ -6,14 +6,15 @@
 <title>Trade Log | Ivar Solutions Inc</title>
 <meta name="description" content="Stock and option trade log with a monthly profit and loss report.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="https://ivarsolutions.net/img/logo/touch.png">
 <link rel="apple-touch-icon" href="https://ivarsolutions.net/img/logo/touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Libre+Franklin:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
 <style>
-  /* Style: dark trading terminal (always dark, whatever the device setting) */
+  /* Base styles (originally the dark trading terminal); the clean corporate override block at the end sets the current look */
   :root {
     --bg: #0f172a; --surface: #1e293b; --surface2: #273449; --ink: #e2e8f0; --muted: #94a3b8; --line: #334155; --rule: #64748b;
     --accent: #38bdf8; --accent-ink: #0f172a; --signal: #7dd3fc; --link: #7dd3fc; --gain: #22c55e; --loss: #ef4444;
@@ -231,6 +232,119 @@
   .gbtn:disabled { opacity: .6; cursor: progress; }
   .gbtn svg { width: 20px; height: 20px; flex: none; }
   .who { text-transform: none; letter-spacing: 0.02em; }
+
+  /* ===== Clean corporate style (matches ivarsolutions.net) =====
+     White and slate, one corporate blue, Inter everywhere, rounded cards and inputs. Follows the
+     device's light or dark setting. Everything above still applies; this block only overrides the
+     look. Losses keep their diagonal hatch. */
+  :root {
+    --bg: #f5f7fa; --surface: #ffffff; --surface2: #eef2f7; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --rule: #cbd5e1;
+    --accent: #1d5fd1; --accent-ink: #ffffff; --accent-hover: #174ea9; --accent-soft: #eaf1fd; --signal: #1d5fd1; --link: #1d5fd1;
+    --gain: #15803d; --loss: #c62828; --gain-soft: #dcfce7; --loss-soft: #fee2e2;
+    --band: #0f172a; --band-ink: #f8fafc; --band-muted: #94a3b8;
+    --radius: 10px; --shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 16px rgba(15,23,42,.06);
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --display: var(--sans); --serif: var(--sans); --mono: var(--sans);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1220; --surface: #111a2e; --surface2: #172238; --ink: #f1f5f9; --muted: #94a3b8; --line: #1e293b; --rule: #334155;
+      --accent: #6aa0ff; --accent-ink: #0b1220; --accent-hover: #8db6ff; --accent-soft: #14254a; --signal: #6aa0ff; --link: #6aa0ff;
+      --gain: #4ade80; --loss: #f87171; --gain-soft: #12301f; --loss-soft: #3b1518;
+      --band: #020617; --band-ink: #f1f5f9; --band-muted: #94a3b8;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25);
+      color-scheme: dark;
+    }
+  }
+  body { font: 400 1rem/1.6 var(--sans); }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline-color: var(--accent); }
+  .num { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+
+  /* site header and footer, as on the homepage */
+  .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .site-header .wrap { min-height: 64px; padding-block: 8px; }
+  .site-brand { font: 700 1.25rem/1 var(--sans); letter-spacing: -0.02em; }
+  .site-brand img { width: 36px; height: 36px; border-radius: 8px; padding: 2px; }
+  .site-nav { gap: 2px 4px; font: 500 0.9rem var(--sans); letter-spacing: 0; text-transform: none; }
+  .site-nav a { padding: 7px 11px; border: 0; border-radius: 6px; color: var(--ink); opacity: .8; transition: color .15s, background .15s; }
+  .site-nav a:hover { color: var(--accent); background: var(--accent-soft); opacity: 1; }
+  .site-nav a[aria-current="page"] { opacity: 1; color: var(--accent); background: var(--accent-soft); }
+  .site-footer { background: var(--band); color: var(--band-muted); border-top: 0; font: 400 0.86rem var(--sans); letter-spacing: 0; text-transform: none; }
+  .site-footer button:hover { color: var(--band-ink); }
+
+  /* page head and tabs */
+  .head { padding-block: clamp(28px, 4vw, 48px) 20px; border-bottom: 1px solid var(--line); }
+  h1 { font: 700 clamp(2rem, 4.2vw, 3rem)/1.05 var(--sans); letter-spacing: -0.035em; }
+  .kicker { font: 600 0.74rem var(--sans); letter-spacing: 0.08em; color: var(--accent); }
+  .tabs { gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface2); }
+  .tabs button { min-height: 38px; padding: 6px 14px; border: 0; border-radius: 7px; font: 600 0.88rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+  .tabs button + button { border-left: 0; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+
+  /* sections */
+  h2 { font: 700 clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem)/1.25 var(--sans); letter-spacing: -0.025em; text-transform: none; }
+  .section { padding-block: 32px; border-bottom: 1px solid var(--line); }
+  .label, .fieldset-label { font: 600 0.8rem var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+  .fieldset-label { color: var(--muted); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; border-top-style: solid; }
+  .fieldset-label .hint { font: 400 0.85rem var(--sans); letter-spacing: 0; text-transform: none; }
+  input, select, textarea { border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); transition: border-color .15s, box-shadow .15s; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .btn { border-radius: 8px; border-color: var(--accent); background: var(--accent); color: var(--accent-ink); font: 600 0.9rem var(--sans); letter-spacing: 0; text-transform: none; box-shadow: 0 1px 2px rgba(15,23,42,.12); }
+  .btn:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-ink); }
+  .btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--rule); box-shadow: none; }
+  .btn.ghost:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .preview { font: 400 0.92rem var(--sans); }
+  .editing-banner { border-left: 3px solid var(--accent); border-radius: 6px; background: var(--accent-soft); font: 500 0.9rem var(--sans); }
+  .seg { border-radius: 8px; overflow: hidden; border-color: var(--rule); background: var(--surface); }
+  .seg button { font: 500 0.82rem var(--sans); letter-spacing: 0; text-transform: none; }
+  .seg button + button { border-left-color: var(--rule); }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+  /* tables and figures */
+  th { font: 600 0.72rem var(--sans); letter-spacing: 0.06em; border-bottom: 1px solid var(--rule); background: var(--surface2); }
+  .tk { font: 700 1rem var(--sans); letter-spacing: 0.01em; }
+  .note { font: 400 0.88rem var(--sans); }
+  .tag { border: 0; border-radius: 999px; background: var(--surface2); font: 600 0.62rem var(--sans); letter-spacing: 0.06em; }
+  .mini { border-radius: 6px; border-color: var(--rule); background: var(--surface); font: 600 0.78rem var(--sans); }
+  .mini:hover { border-color: var(--accent); color: var(--accent); }
+  .mini.danger:hover { border-color: var(--loss); color: var(--loss); }
+  .empty { font: 400 0.98rem var(--sans); }
+  .stats { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
+  .stat { padding: 18px 20px 20px; }
+  .stat + .stat { padding-left: 20px; }
+  .stat .v { font: 700 clamp(1.4rem, 2.8vw, 2rem)/1.15 var(--sans); font-variant-numeric: tabular-nums lining-nums; letter-spacing: -0.03em; }
+  .stat .s { font: 400 0.84rem var(--sans); }
+  .chart-labels { font: 600 0.66rem var(--sans); }
+  .bar { border-radius: 3px 3px 0 0; }
+  .report-note { font: 400 0.92rem/1.55 var(--sans); max-width: 52em; }
+  .plot .curve { stroke: var(--accent); stroke-width: 2; }
+  .plot .axis text { font: 500 11px var(--sans); }
+  .tip { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 30px rgb(15 23 42 / .18); }
+  .tip strong { font: 700 1.05rem var(--sans); font-variant-numeric: tabular-nums lining-nums; }
+  .cell { border-radius: 3px; }
+  .cell:hover, .cell:focus-visible { outline-color: var(--accent); }
+
+  /* sign-in */
+  .lock { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+  .lock h2 { font: 700 1.7rem var(--sans); letter-spacing: -0.03em; }
+  .lock p { font: 400 1rem/1.55 var(--sans); color: var(--muted); }
+  .gbtn { border-color: var(--rule); border-radius: 8px; }
+  .sub.amt { color: var(--ink); font-weight: 600; }
+  /* Six performance stats: 3 per row on wide screens, 2 per row on phones */
+  .stats.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats.six .stat:nth-child(3n+1) { padding-left: 0; border-left: 0; }
+  .stats.six .stat:nth-child(n+4) { border-top: 1px solid var(--line); }
+  @media (max-width: 640px) {
+    .stats.six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats.six .stat { padding-left: 16px; border-left: 1px solid var(--line); border-top: 0; }
+    .stats.six .stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .stats.six .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  /* corporate: stats sit inside a card, so every cell keeps its inner padding */
+  .stats .stat { padding-left: 20px !important; }
 </style>
 </head>
 <body>
@@ -248,6 +362,7 @@
         <li><a href="https://ivarsolutions.net/#skills">Skills</a></li>
         <li><a href="https://ivarsolutions.net/#contact">Contact</a></li>
         <li><a href="https://ivarsolutions.net/daylog.html">Daylog</a></li>
+        <li><a href="https://socialtrade.ivarsolutions.net/">Social Trade</a></li>
         <li><a href="/" aria-current="page">Trade Log</a></li>
       </ul>
     </nav>
@@ -293,7 +408,7 @@
         <div class="section-head">
           <h2 id="posTitle">Open positions</h2>
         </div>
-        <div class="stats" id="openStats"></div>
+        <div class="stats five" id="openStats"></div>
         <table id="posTable" style="margin-top:14px">
           <thead><tr><th>Position</th><th class="r">Quantity</th><th class="r">Held / expires</th><th class="r">Cost</th></tr></thead>
           <tbody id="posRows"></tbody>
@@ -310,7 +425,7 @@
       </div>
       <section class="section" aria-labelledby="perfTitle">
         <h2 id="perfTitle" class="sr">Closed trades</h2>
-        <div class="stats five" id="perfStats"></div>
+        <div class="stats six" id="perfStats"></div>
         <div class="section-head" style="margin:24px 0 0"><h2>Realized profit and loss, cumulative</h2></div>
         <div class="plot" id="curve"></div>
       </section>
@@ -438,6 +553,8 @@
   const strikeText = (n) => "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 });
   const contractText = (t) => `${strikeText(t.strike)} ${t.option_type === "put" ? "put" : "call"}`;
   const nameText = (t) => isOpt(t) ? `${t.ticker} ${contractText(t)}` : t.ticker;
+  // Value of one leg: quantity × price, with 100 shares per option contract.
+  const legTotal = (t, price) => Number(t.quantity) * (isOpt(t) ? 100 : 1) * Number(price);
   const unitText = (t) => `${qtyText(t.quantity)} ${isOpt(t) ? (Number(t.quantity) === 1 ? "contract" : "contracts") : "sh"}`;
   const openWord = (t) => !isOpt(t) ? "Bought" : isShort(t) ? "Sold to open" : "Bought to open";
   const closeWord = (t) => !isOpt(t) ? "Sold" : isShort(t) ? "Bought back" : "Sold to close";
@@ -630,10 +747,14 @@
       if (open) tk.append(" ", el("span", { className: "tag", textContent: expired ? "Past expiration" : opt ? "Open" : "Holding" }));
       if (opt) tk.append(el("span", { className: "sub", textContent: `${contractText(t)} · expires ${dateText(t.expiration)}` }));
       if (t.notes) tk.append(el("span", { className: "note", textContent: t.notes }));
-      const buy = el("td", {}, el("span", { className: "num", textContent: `${unitText(t)} @ ${money(t.buy_price)}` }), el("span", { className: "sub", textContent: dateText(t.buy_date) }));
+      const buy = el("td", {}, el("span", { className: "num", textContent: `${unitText(t)} @ ${money(t.buy_price)}` }),
+        el("span", { className: "sub amt num", textContent: `Total ${money(legTotal(t, t.buy_price))}` }),
+        el("span", { className: "sub", textContent: dateText(t.buy_date) }));
       buy.dataset.label = openWord(t);
       const sell = !open
-        ? el("td", {}, el("span", { className: "num", textContent: opt && t.sell_price === 0 ? "Expired at $0" : money(t.sell_price) }), el("span", { className: "sub", textContent: dateText(t.sell_date) }))
+        ? el("td", {}, el("span", { className: "num", textContent: opt && t.sell_price === 0 ? "Expired at $0" : money(t.sell_price) }),
+            opt && t.sell_price === 0 ? null : el("span", { className: "sub amt num", textContent: `Total ${money(legTotal(t, t.sell_price))}` }),
+            el("span", { className: "sub", textContent: dateText(t.sell_date) }))
         : el("td", { className: "holding" }, el("span", { className: "sub", textContent: opt ? "Still open" : "Still holding" }));
       sell.dataset.label = closeWord(t);
       const pl = !open
@@ -983,6 +1104,8 @@
       el("span", { className: "label", textContent: label }), el("span", { className: "v " + c, textContent: v }), el("span", { className: "s", textContent: sub }));
     $("#openStats").replaceChildren(
       stat("Open positions", String(nStocks + opts.length), `${nStocks} stock${nStocks === 1 ? "" : "s"} · ${opts.length} option${opts.length === 1 ? "" : "s"}`),
+      // What you have put in and still hold: share cost plus premium paid (premium received on shorts isn't money in).
+      stat("Total invested", open.length ? money(stockCost + paid) : "—", open.length ? "stock cost + option premium paid" : "nothing open"),
       stat("Stock cost", nStocks ? money(stockCost) : "—", nStocks ? "what you paid for shares held" : "no stocks held"),
       stat("Option premium", opts.length ? money(paid) : "—", opts.length ? `paid · ${money(received)} received on shorts` : "no open options"),
       stat("Expiring soon", String(soon), soon ? "options within 7 days" : "none in the next 7 days"),
@@ -1035,11 +1158,19 @@
     const stat = (label, v, sub, c = "") => el("div", { className: "stat" },
       el("span", { className: "label", textContent: label }), el("span", { className: "v " + c, textContent: v }), el("span", { className: "s", textContent: sub }));
     const none = !rows.length;
+    // Money that changed hands on these closed trades. Long trades buy first and sell to close;
+    // short options sell first (premium received) and buy back to close.
+    let bought = 0, sold = 0;
+    for (const t of rows) {
+      const open = legTotal(t, t.buy_price), close = legTotal(t, t.sell_price);
+      if (isShort(t)) { sold += open; bought += close; } else { bought += open; sold += close; }
+    }
     $("#perfStats").replaceChildren(
       stat("Realized", none ? "—" : signed(total), none ? "no closed trades" : `${pct(cost ? total / cost * 100 : 0)} on ${money(cost)} cost`, cls(total)),
       stat("Win rate", none ? "—" : Math.round(wins.length / rows.length * 100) + "%", none ? "—" : `${wins.length} won · ${losses.length} lost`),
       stat("Profit factor", !wins.length && !lost ? "—" : lost ? (won / lost).toFixed(2) : "no losses", lost ? `${compact(won)} won ÷ ${compact(lost)} lost` : "won ÷ lost"),
       stat("Average win", wins.length ? money(won / wins.length) : "—", losses.length ? `average loss −${money(lost / losses.length)}` : "no losses"),
+      stat("Total bought", none ? "—" : money(bought), none ? "no closed trades" : `total sold ${money(sold)}`),
       stat("Best day", best && best[1].pnl > 0 ? signed(best[1].pnl) : "—", best && best[1].pnl > 0 ? `${shortDate(best[0])} · worst ${worst[1].pnl < 0 ? signed(worst[1].pnl) : "—"}` : "—", best && best[1].pnl > 0 ? "gain" : ""),
     );
   }
